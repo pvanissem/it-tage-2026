@@ -6,27 +6,29 @@ minutes: 1
 sources: [S04, S07]
 ---
 
-# Cloud-Migration ist auch
-eine Veränderung des Arbeitsalltags.
+# Wo Produktteams beim Cloud-Einstieg
+hängen bleiben
 
 ## Karten
 
 ### Arbeitsumgebung
 
-Lokale Entwicklung, Systemzugriff und Testbarkeit müssen zusammenpassen.
+Lokal entwickeln und testen setzt voraus, dass die nötigen Systeme erreichbar sind.
 
 ### Wissen & Orientierung
 
-Neue Tools, Plattformkonventionen und verteilte Dokumentation erhöhen die Einstiegshürde.
+Informationen zu neuen Werkzeugen und Plattformvorgaben stehen an verschiedenen Stellen und verfehlen oftmals die Zielgruppe.
 
 ### Betrieb & Prozesse
 
-Neue Verantwortung trifft auf bestehende Releases, Freigaben und knappe Lernzeit.
+Teams müssen zusätzliche Betriebsaufgaben klären und neben Releases und Freigaben Zeit zum Lernen finden.
 
 ## Kernaussage
 
-Nicht jede Hürde ist ein Skill-Gap. Manche sind technische oder organisatorische Abhängigkeiten.
+Je nach Hürde braucht es eine Anleitung, einen Zugang oder eine Entscheidung über Zuständigkeiten.
 
 ## Sprechernotizen
 
-Aggregierte Beobachtungen aus Gesprächen mit mehreren Produktteams, keine repräsentative Umfrage. Bewusst ohne Namen, direkte Zitate, Systemgrößen oder vertrauliche Bewertungen. Vor externem Einsatz die Aggregation mit den zuständigen Teams bestätigen. Wichtig: Lernen anbieten reicht nicht, wenn Systemzugriffe oder Prozesse den Weg blockieren.
+Sprecher: Patrick
+
+Die drei wiederkehrenden Themen aus den Teamgesprächen zusammenfassen. Ein Beispiel reicht: Eine Schulung hilft wenig, wenn die Teilnehmer die Testumgebung nicht erreichen. Die Gespräche waren keine repräsentative Umfrage. Zur nächsten Folie: Parallel zu diesen Cloud-Hürden kam der KI-Schub.

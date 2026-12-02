@@ -161,8 +161,3 @@ __pycache__/
 *.py[cod]
 .venv/
 public/
-
-### Interne Arbeitsdateien (nicht veröffentlichen) ###
-SOURCES.md
-PLAN.MD
-REVIEW.md

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1696 580">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#008746"/>
+    </marker>
+  </defs>
+  <g fill="#f2f7f2" stroke="#a8c5b0" stroke-width="3">
+    <rect x="16" y="16" width="1150" height="540" rx="24"/>
+    <rect x="400" y="105" width="450" height="320" rx="24" fill="#e8f2e4" stroke="#008746" stroke-dasharray="12 8"/>
+    <rect x="460" y="210" width="330" height="100" rx="16" fill="#005437" stroke="none"/>
+    <rect x="50" y="200" width="280" height="120" rx="16" fill="#fff"/>
+    <rect x="900" y="210" width="220" height="100" rx="16" fill="#fff"/>
+    <rect x="900" y="90" width="220" height="80" rx="16" fill="#fff4df" stroke="#c09140"/>
+    <rect x="1250" y="120" width="420" height="310" rx="24"/>
+    <rect x="50" y="450" width="280" height="80" rx="16" fill="#fff"/>
+    <rect x="460" y="450" width="330" height="80" rx="16" fill="#fff"/>
+  </g>
+  <g fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="31" text-anchor="middle">
+    <g font-weight="700">
+      <text x="590" y="64">DEVK-Host / Entwicklernotebook</text>
+      <text x="625" y="153">Sandbox / Isolation</text>
+      <text x="625" y="270" fill="#fff">KI-Agent</text>
+      <text x="190" y="250">Projektdateien</text>
+      <text x="1460" y="180">Freigegebene Ziele</text>
+    </g>
+    <text x="190" y="290">Git · Tools · CLI</text>
+    <text x="1010" y="270">Proxy</text>
+    <text x="1010" y="140">Secrets</text>
+    <text x="1460" y="240">LLM-Provider / MCP</text>
+    <text x="1460" y="300">DEVK-Systeme</text>
+    <text x="1460" y="360">Internet-Dienste</text>
+    <text x="190" y="500">Browser</text>
+    <text x="625" y="500">Reverse Proxy</text>
+  </g>
+  <g fill="none" stroke="#008746" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M460 260H330"/>
+    <path d="M790 260H900"/>
+    <path d="M1010 170V210"/>
+    <path d="M1120 260H1250"/>
+    <path d="M330 490H460"/>
+    <path d="M625 450V310"/>
+  </g>
+</svg>

@@ -29,33 +29,48 @@ Review-Dateien bereit: nur an Loopback binden, nicht öffentlich betreiben.
 | Sprechernotizen | `N` oder „Notizen“; `Esc` schließt |
 | Übersicht | `O` oder „Übersicht“ |
 | Vollbild | `F` oder „Vollbild“, sofern vom Browser unterstützt; Steuerung unten bei Mauszeiger oder Tastaturfokus |
-| Direktlink | URL mit Folien-ID, z. B. `index.html#live-demo` |
+| Zwei Bildschirme | „Präsentieren“ öffnet die synchronisierte Sprecheransicht in einem zweiten Fenster |
+| Direktlink | URL mit Folien-ID, z. B. `index.html#kisssdd-prozess` |
 | Mobil | Horizontal wischen oder Buttons; 16:9 wird passend skaliert |
 | PDF | „PDF / Druck“ oder Browser-Druckfunktion |
 
 PDF-Druck: Hintergrundgrafiken aktivieren, Kopf-/Fußzeilen deaktivieren,
 keine Ränder. Das CSS gibt ein 16:9-Seitenformat vor. Gedruckt werden **alle
-30 Folien**, einschließlich der drei Backups, ohne Sprechernotizen.
+27 Folien**, ohne Sprechernotizen.
 Das tatsächliche Druckergebnis muss im Zielbrowser geprüft werden.
 
-**Notizen sind keine private Presenter-Ansicht:** Sie sind im HTML enthalten und
-nach einer Veröffentlichung von jedem lesbar. Interne Quellenlinks liegen daher
-nur in `SOURCES.md`, nicht im Hosting-Paket. Auch Notizen vor Veröffentlichung reviewen.
+### Präsentieren mit zwei Bildschirmen
+
+1. Das Deck auf dem Publikumsbildschirm öffnen und **„Präsentieren“** klicken.
+   Wenn kein Fenster aufgeht, Pop-ups für die Seite erlauben und erneut klicken.
+2. Das neue Fenster auf den Sprechermonitor ziehen. Es zeigt die aktuelle Folie,
+   Notizen mit hervorgehobenen Sprecherwechseln und eine Miniatur der nächsten Folie.
+   Das ursprüngliche Fenster zeigt nur die aktuelle Folie. Dort bei
+   Bedarf ins Fenster klicken und mit `F` ins Vollbild wechseln.
+3. Mit den Pfeiltasten in beiden Fenstern oder mit den Buttons im Sprecherfenster
+   weiterblättern. Beide Ansichten bleiben synchron.
+4. Im Sprecherfenster **„Präsentation beenden“** klicken oder es schließen.
+   Alternativ im Publikumsfenster nach Verlassen des Vollbilds `Esc` drücken.
+
+**Die Sprecheransicht ist kein Zugriffsschutz:** Die Notizen sind weiterhin Teil
+des HTML und für alle lesbar, die das Deck öffnen können. Interne Quellenlinks
+liegen nur in `SOURCES.md`, nicht im Hosting-Paket. Auch Notizen vor Veröffentlichung reviewen.
 
 ## Inhalt und Timing
 
-**27 Hauptfolien + 3 Backups.** Vorläufiger 45-Minuten-Slot:
-43 Minuten verteiltes Timing, davon zwei Minuten Vorstellung, acht Minuten Demo
-und fünf Minuten Fragen; zwei Minuten Puffer. Slotdauer noch bestätigen.
+**27 Folien ohne Backups.** Vorläufiger 45-Minuten-Slot:
+40 Minuten verteiltes Timing, davon zwei Minuten Vorstellung, zehn Minuten Enablement,
+zwei Minuten Ausblick, fünf Minuten Fragen und eine Minute Abschluss. Fünf Minuten Puffer.
+Slotdauer noch bestätigen.
 
 Der rote Faden:
 
 1. Was Developer Relations ist, warum Cloud-Enablement dazugehört und wo das DEVK-Team in der Plattform sitzt
-2. Needs verstehen: Arbeitsumgebung, Wissen, Prozesse
+2. Needs verstehen: Developer Journey, Arbeitsumgebung, Wissen und Prozesse
 3. Die Reise: Cloud-Auftrag im Januar, KI-Schwerpunkt ab Februar, parallele Cloud-Needs und Toolarbeit im Juli
 4. Warum devkcode entstand; OpenCode als Basis und devkcode als Ausführungsrahmen
-5. Developer Journey und eine kleine, prüfbare Demo
-6. Belegte Aktivitäten, Lehren und der nächste Abschnitt
+5. Enablement: Vibe Coding und Specification-Driven Development im Vergleich, mit KissSDD als Beispiel
+6. Ausblick: Technologie, Organisation, Umfeld und ein mögliches IDE-Zielbild
 
 Keine behaupteten Produktivitätsprozente, realisierten Budgeteinsparungen oder
 abgeschlossenen Migrationen. Zukunft, Konzept und Prototyp sind gekennzeichnet.
@@ -76,16 +91,18 @@ nicht recherchiert oder vorweggenommen.
 
 Am 24.11. wurde der Kickoff-Ergebnisentwurf vom 19.11. ausgewertet. Der Auftrag
 beschreibt nun ausdrücklich die praktische Mitarbeit ohne Übernahme der Verantwortung
-des Produktteams. Der Ausblick trennt die Vorbereitung einer ersten Cloud-Begleitung,
-den Planning Day als Experiment und offene Fragen zu devkcode und Wirkungsmessung.
-Ein fester Pilotstart im Januar oder neue Teamstandards werden nicht behauptet.
+des Produktteams. Der Ausblick stellt die offenen Fragen zu fertigen Alternativen
+und der langfristigen Verantwortung für devkcode. Das IDE-Bild illustriert ein Zielbild,
+keine Produktankündigung. Es zeigt interne Details und ist vor externer Verwendung zu prüfen.
+Ein fester Pilotstart im Januar oder neue Teamstandards
+werden nicht behauptet.
 
 ## Bearbeiten
 
 - `slides/*.md`: **eine editierbare Markdown-Datei pro Folie**, inklusive Notizen.
 - `deck.json`: übergreifende Deck-Metadaten.
 - `deck.css`: Gestaltung, Hausschriften, Layouts und Druckansicht.
-- `deck.js`: Navigation, Übersicht, Notizen, Touch und Vollbild.
+- `deck.js`: Navigation, Übersicht, Notizen, Touch, Vollbild und Synchronisierung der Sprecheransicht.
 - `slide_source.py`: liest und validiert das Folienformat.
 - `build.py`: generiert das fertige `index.html`, nur Python-Standardbibliothek.
 
@@ -112,14 +129,14 @@ minutes: 1
 sources: [S01, S02, S03]
 ---
 
-# Wie wird aus einer Cloud-Plattform
-ein gangbarer Weg für Teams?
+# Was braucht ein Produktteam
+für den Einstieg in die Cloud?
 
-Ein Team braucht mehr als Infrastruktur: eine funktionierende Arbeitsumgebung, Orientierung und einen klaren Weg bis zum Betrieb.
+Wie richte ich meine Arbeitsumgebung ein? Welche Zugänge brauche ich? Wer hilft mir beim ersten Deployment?
 
 ## Kernaussage
 
-Unser Ausgangspunkt war der Arbeitsalltag der Teams – nicht die Suche nach einem KI-Anwendungsfall.
+Mit diesen Fragen sind wir zu den Produktteams gegangen.
 
 ## Sprechernotizen
 
@@ -129,7 +146,9 @@ Hier stehen Hinweise für den Vortrag.
 - `#` beginnt den Titel. Direkt folgende Zeilen gehören bis zur ersten Leerzeile
   zum Titel und erzeugen sichtbare Zeilenumbrüche.
 - Der Text zwischen Titel und erstem `##`-Abschnitt ist die optionale Einleitung.
-- `## Kernaussage` und `## Sprechernotizen` sind Pflichtabschnitte.
+- `## Kernaussage` ist optional; wenn der Abschnitt fehlt oder leer ist, erscheint kein Hinweisblock auf der Folie. `## Sprechernotizen` bleibt Pflicht.
+- In den Notizen `Sprecher: …` und, wenn die nächste Folie jemand anderes übernimmt,
+  `Übergabe an …: …` je als eigenen Absatz schreiben. Beide Zeilen werden in der Notizansicht hervorgehoben.
 - Die Kopfzeilen sind ein bewusst kleines **YAML-kompatibles Metadatenformat**,
   kein allgemeiner YAML-Parser: eine Zeile pro Feld, keine verschachtelten Werte,
   Kommentare, YAML-Aliase oder mehrzeiligen YAML-Blöcke. Textwerte können unquotiert,
@@ -162,19 +181,26 @@ Anzeigetext des Links
 ```
 
 `number` und `url` sind optional und stehen direkt unter dem Kartentitel;
-Links müssen absolute HTTP(S)-URLs sein. Verfügbare Layouts:
+Links müssen absolute HTTP(S)-URLs oder einfache `mailto:`-Links sein. In `closing`
+kann eine Karte mit `> portrait: portraits/name.png` ein lokales Porträt zeigen.
+Verfügbare Layouts:
 `hero`, `statement`, `cards`, `timeline`, `split`, `journey`, `pairs`,
-`platform`, `architecture`, `demo`, `terminal`, `evidence`, `closing`, `speaker`.
+`platform`, `architecture`, `demo`, `terminal`, `evidence`, `closing`, `speaker`, `alarm`, `picture`.
 Die bestehenden Dateien dienen als Beispiele für passende Kartenzahlen.
 
-- Terminaltext: `## Code`, darunter genau ein eingezäunter `text`-Codeblock;
-  siehe [`slides/19-demo-fallback.md`](slides/19-demo-fallback.md).
+- Deckblatt: `layout: hero` verwendet die nachgezeichnete IT-Tage-Grafik aus
+  `pictures/it-tage-2026-cover.svg`. Sichtbar sind die Namen aus den Kartentiteln,
+  der Folientitel und die Einleitung als Untertitel; die Sprechernotizen bleiben erhalten.
+- Terminaltext: `## Code`, darunter genau ein eingezäunter `text`-Codeblock.
 - Plattformdiagramm: `layout: platform` und `## Diagramm` mit genau einem
   `json`-Codeblock; siehe [`slides/05-plattform-kontext.md`](slides/05-plattform-kontext.md).
   Karten und zusätzlicher Terminaltext sind auf dieser Spezialfolie nicht vorgesehen.
 - Vorstellung: `layout: speaker` und optional `portrait: portraits/name.png` in
   den Metadaten. Ohne Bilddatei zeigt die Folie „Foto folgt“. Neue Porträts auch
   in die Pages-Whitelist und die Tests aufnehmen.
+- Bildfolie: `layout: picture`, `picture: pictures/name.svg` (oder JPG, PNG, WebP)
+  und ein beschreibender `picture-alt`. Neue Bilddateien auch in die Pages-Whitelist
+  und die Tests aufnehmen.
 
 ### Reihenfolge und neue Folien
 
@@ -182,11 +208,12 @@ Die **Nummer am Anfang des Dateinamens** bestimmt die Reihenfolge, bei gleicher
 Nummer entscheidet der Dateiname alphabetisch. Dateien umbenennen, um Folien
 umzusortieren; die `id` dabei unverändert lassen, damit Direktlinks stabil bleiben.
 Jede ID muss eindeutig sein. Alle `.md`-Dateien direkt in `slides/` werden eingelesen.
+Alternative Fassungen in `slides/drafts/` werden beim Build nicht berücksichtigt.
 
 Für eine neue Folie [`SLIDE_TEMPLATE.md`](SLIDE_TEMPLATE.md) nach beispielsweise
 `slides/27-neue-folie.md` kopieren. ID, Kapitel, Quellen, Layout und Timing anpassen,
-danach bauen und testen. Die bestehenden Timingtests erwarten 43 Minuten
-und acht Minuten Demo; bei bewusst geändertem Zeitplan Tests und Dokumentation
+danach bauen und testen. Die bestehenden Timingtests erwarten 40 Minuten
+und zehn Minuten Enablement; bei bewusst geändertem Zeitplan Tests und Dokumentation
 mit aktualisieren. Der Build meldet Formatfehler mit dem betreffenden Dateinamen.
 
 Unterschiedliche Layouttypen sind bewusst knapp gehalten; längere Texte besser
@@ -217,7 +244,7 @@ der Plattform-Kontextfolie und keine Laufzeitabhängigkeit des Decks.
 Die aktive [`.gitlab-ci.yml`](.gitlab-ci.yml) baut und testet das Deck bei Änderungen
 auf dem Default-Branch `main` und veröffentlicht anschließend automatisch
 **ausschließlich `index.html`, `deck.css`, `deck.js` und die explizit benannten
-Porträts** über GitLab Pages.
+Porträts und Folienbilder** über GitLab Pages.
 Schlägt Build oder Test fehl, wird kein neues Pages-Artefakt bereitgestellt.
 Die optionalen JavaScript-Tests bleiben im schlanken Python-Image übersprungen.
 [`gitlab-pages.example.yml`](gitlab-pages.example.yml) ist nur noch eine Referenzkopie.

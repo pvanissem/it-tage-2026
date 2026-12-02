@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680">
+  <rect x="5" y="5" width="950" height="670" rx="25" fill="#132c23" stroke="#a8c5b0" stroke-width="3"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#fff">
+    <circle cx="33" cy="37" r="7" fill="#fdc75f"/>
+    <circle cx="55" cy="37" r="7" fill="#8bc379"/>
+    <text x="80" y="45" font-size="25" font-weight="700">DEVK IDE</text>
+    <rect x="699" y="21" width="226" height="32" rx="16" fill="#e8f2e4"/>
+    <text x="812" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#005437">KONZEPTSKIZZE</text>
+    <g fill="#203c32" stroke="#52776a" stroke-width="2">
+      <rect x="25" y="72" width="245" height="380" rx="12"/>
+      <rect x="285" y="72" width="332" height="380" rx="12"/>
+      <rect x="632" y="72" width="303" height="380" rx="12"/>
+      <rect x="25" y="467" width="445" height="181" rx="12"/>
+      <rect x="485" y="467" width="450" height="181" rx="12"/>
+    </g>
+    <g font-size="22" font-weight="700">
+      <text x="43" y="108">Aufgaben</text>
+      <text x="303" y="108">Code und Diff</text>
+      <text x="650" y="108">Agenten-Dialog</text>
+      <text x="43" y="505">Architektur</text>
+      <text x="503" y="505">Tests</text>
+    </g>
+    <g font-size="18">
+      <rect x="43" y="130" width="209" height="73" rx="8" fill="#005437"/>
+      <text x="55" y="158">CSV-Export ergänzen</text>
+      <text x="55" y="184" fill="#bce5b2">Entwurf in Arbeit</text>
+      <text x="43" y="246">Agenten-Sitzungen</text>
+      <text x="43" y="279" fill="#c9dbd2">Plan · Umsetzung · Review</text>
+      <text x="303" y="154" fill="#c9dbd2">ExportService.java</text>
+      <rect x="301" y="176" width="300" height="88" rx="8" fill="#005437"/>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#dcf4d5">
+        <text x="311" y="211">+ validateColumns(request);</text>
+        <text x="311" y="239">+ return exportCsv(request);</text>
+      </g>
+      <text x="303" y="309" fill="#c9dbd2">Änderung im Review</text>
+      <rect x="650" y="130" width="267" height="70" rx="8" fill="#34564a"/>
+      <text x="664" y="160">„Ergänze einen CSV-Export</text>
+      <text x="664" y="185">für die ausgewählten Spalten.“</text>
+      <rect x="650" y="219" width="267" height="106" rx="8" fill="#005437"/>
+      <text x="664" y="251">„Plan und Diff sind bereit.</text>
+      <text x="664" y="279">Bitte prüfe Auswahl und</text>
+      <text x="664" y="307">Reihenfolge der Spalten.“</text>
+      <text x="650" y="405" fill="#c9dbd2">Nächsten Schritt festlegen …</text>
+      <text x="56" y="586">Formular</text>
+      <text x="187" y="586">Exportdienst</text>
+      <text x="358" y="586">CSV</text>
+      <text x="503" y="553" fill="#bce5b2">✓ Ausgewählte Spalten exportieren</text>
+      <text x="503" y="587" fill="#bce5b2">✓ Spaltenreihenfolge beibehalten</text>
+      <text x="503" y="621" fill="#fdc75f">○ Randfall prüfen: keine Spalten gewählt</text>
+    </g>
+    <g fill="none" stroke="#8bc379" stroke-width="3" stroke-linecap="round">
+      <path d="M137 579h34m-7-6 7 6-7 6M302 579h37m-7-6 7 6-7 6"/>
+    </g>
+  </g>
+</svg>

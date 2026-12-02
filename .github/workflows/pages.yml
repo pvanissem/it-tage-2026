@@ -28,9 +28,11 @@ jobs:
           python3 -B test_deck.py
       - name: Assemble public site (speaker notes removed)
         run: |
-          mkdir -p public/portraits
+          mkdir -p public/portraits public/pictures
           cp deck.css deck.js public/
-          cp portraits/patrick.jpeg public/portraits/
+          cp portraits/patrick.jpeg portraits/lofi.png public/portraits/
+          cp pictures/it-tage-2026-cover.svg pictures/agent.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/
+          cp 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png' public/pictures/
           python3 - <<'PY'
           import re
           from pathlib import Path

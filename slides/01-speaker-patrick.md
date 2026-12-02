@@ -13,18 +13,18 @@ Fachgebietsleiter · Plattformteam DevRel · Competence Center Java · DEVK
 
 ## Karten
 
-### Aus der Java-Entwicklung
+### Java-Entwicklung
 
-Kommt aus der klassischen Java-Anwendungsentwicklung.
+Hat zuvor Java-Anwendungen in den Produktteams entwickelt.
 
-### Heute im Plattformteam
+### DevRel
 
-Arbeitet an Developer Journeys und begleitet Teams beim Einstieg in Cloud und KI-gestützte Entwicklung.
-
-## Kernaussage
-
-Bringt den Blick aus der Entwicklung in die Arbeit des Plattformteams ein.
+Begleitet Produktteams beim Cloud-Einstieg und beim Einsatz von KI in der Entwicklung.
 
 ## Sprechernotizen
 
-Patrick stellt sich kurz selbst vor: vom Java-Entwickler ins DevRel-Plattformteam. Überleitung zur Einstiegsfrage: Was braucht ein Produktteam, damit aus einer Cloud-Plattform ein gangbarer Weg wird?
+Sprecher: Patrick
+
+Den eigenen Weg kurz beschreiben: von der Java-Entwicklung in den Produktteams ins DevRel-Plattformteam. Heute begleite ich Teams beim Cloud-Einstieg und beim Einsatz von KI in der Entwicklung.
+
+Übergabe an Lofi: „Lofi, ihr wart mit den Verkaufsanwendungen schon in der Cloud. Wo standen die anderen Teams?“

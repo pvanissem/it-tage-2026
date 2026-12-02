@@ -6,10 +6,9 @@ minutes: 5
 sources: [S01, D02]
 ---
 
-# Erst die Hürde verstehen.
-Dann das passende Werkzeug wählen.
+# Fragen
 
-Agenten können einzelne Schritte erleichtern. Zugänge, Prozesse und Verantwortung bleiben Teamarbeit.
+Bei welcher Aufgabe würdet ihr einen Coding-Agenten ausprobieren?
 
 ## Karten
 
@@ -25,8 +24,12 @@ linkedin.com/in/patrick-van-issem-86925925b/
 
 ## Kernaussage
 
-Welche Hürde würdet ihr zuerst angehen – und braucht ihr dafür überhaupt einen Agenten?
+Woran würdet ihr merken, dass er euch dabei hilft?
 
 ## Sprechernotizen
 
-Fünf Minuten Q&A. Die Abschlussfrage kann ein konkretes Beispiel aus dem Publikum öffnen: Ist das Problem fehlendes Wissen, fehlender Zugang oder ein unklarer Prozess? Keine internen Links als öffentliche Einstiegsressource zeigen. Öffentliche Projektlinks oder QR-Codes erst ergänzen, wenn Veröffentlichung und Zielseite freigegeben sind.
+Sprecher: Lofi
+
+Fünf Minuten moderieren. Falls es still bleibt, die Einstiegsfrage von der Folie stellen und kurz warten. Lofi beantwortet Fragen zu Arbeitsweise und KissSDD; bei Cloud-Begleitung oder devkcode direkt an Patrick weitergeben und danach wieder moderieren.
+
+Übergabe an Patrick: „Danke für eure Fragen und Beispiele. Patrick, magst du den Abschluss machen?“

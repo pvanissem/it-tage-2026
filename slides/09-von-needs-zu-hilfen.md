@@ -1,6 +1,6 @@
 ---
 id: von-needs-zu-hilfen
-chapter: Cloud & Needs
+chapter: Shift Happens
 layout: pairs
 minutes: 1
 sources: [S09, S10, S11, S12, S23]
@@ -12,20 +12,22 @@ sources: [S09, S10, S11, S12, S23]
 
 ### „Wie starte ich?“
 
-Onboarding-Seiten, Rechner-Setup und Onboarding-Helper
+Onboarding-Seiten und Onboarding-Helper-Agenten helfen beim Einrichten des Rechners und der Umgebung.
 
-### „Wie gehe ich in die Cloud?“
+### „Wie gehe ich in die Cloud und was muss ich dafür ändern?“
 
-Cloud-Anleitungen und AWS Deployment Buddy als Orientierung – kein automatisches Deployment
+Cloud-Anleitungen und Coding-Agenten erklären die Schritte. Das Team führt das Deployment selbst aus und lässt den Agenten erforderliche Anpassungen durchführen.
 
 ### „Wie lernen wir voneinander?“
 
-Erfahrungen aus Cloud-Vorhaben in Praxisworkshops und als Beispiele teilen
+In Workshops können Teams Beispiele und Erfahrungen aus ihren Cloud-Vorhaben teilen. Wir bauen eine Entwickler Community auf.
 
 ## Kernaussage
 
-Was einem Team hilft, als Beispiel für andere nutzbar machen.
+Für technische und organisatorische Hürden helfen Agenten, fürs Menschliche sind wir weiterhin da!
 
 ## Sprechernotizen
 
-Die Fragen sind illustrativ, keine Interviewzitate. Onboarding Helper und AWS Deployment Buddy sind spezialisierte Agenteninhalte zur Orientierung; sie richten nicht selbstständig Zugänge ein und führen kein Deployment aus. DEVK Dev Buddy ist davon zu unterscheiden: eine separate read-only Webanwendung mit Personas. Das Juli-Deck setzt auf Wiederverwendung von Erfahrungen aus Cloud-Vorhaben. Hier ist das ein Enablement-Prinzip, kein Nachweis dafür, dass eine bestimmte Hilfe aus einem einzelnen Interview entstanden ist oder von allen Teams genutzt wird.
+Sprecher: Patrick
+
+Je eine Hürde mit einer Hilfe verbinden: Einrichtung mit Onboarding-Material, Änderungen am Projekt mit Anleitungen und Coding-Agenten, Erfahrungsaustausch mit Workshops und Community. Zugänge und Deployments bleiben beim Team. Bei Rückfragen: Der DEVK Dev Buddy ist ein separater Webassistent mit Lesezugriff. Dann zur Entstehung von devkcode wechseln.

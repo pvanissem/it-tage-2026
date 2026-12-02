@@ -4,9 +4,12 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+PORTRAIT_PATH = r'portraits/[a-z0-9-]+\.(jpg|jpeg|png|webp)'
+MAILTO = r'mailto:[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 LAYOUTS = {'hero', 'statement', 'cards', 'timeline', 'split', 'journey', 'pairs',
-           'platform', 'architecture', 'demo', 'terminal', 'evidence', 'closing', 'speaker'}
-FIELDS = {'id', 'chapter', 'layout', 'minutes', 'sources', 'backup', 'portrait'}
+           'platform', 'architecture', 'demo', 'terminal', 'evidence', 'closing', 'speaker', 'alarm', 'picture'}
+OPTIONAL_FIELDS = {'backup', 'portrait', 'picture', 'picture-alt'}
+FIELDS = {'id', 'chapter', 'layout', 'minutes', 'sources'} | OPTIONAL_FIELDS
 
 
 def scalar(value):
@@ -83,7 +86,7 @@ def _parse_slide(text):
     except ValueError:
         raise ValueError('Abschließendes --- der Metadaten fehlt.') from None
     metadata = key_values(rows[1:end], FIELDS)
-    missing = (FIELDS - {'backup', 'portrait'}) - metadata.keys()
+    missing = (FIELDS - OPTIONAL_FIELDS) - metadata.keys()
     if missing:
         raise ValueError(f'Fehlende Metadaten: {", ".join(sorted(missing))}')
     slide = {key: scalar(metadata[key]) for key in ('id', 'chapter', 'layout')}
@@ -106,9 +109,18 @@ def _parse_slide(text):
         slide['backup'] = metadata['backup'] == 'true'
     if 'portrait' in metadata:
         portrait = scalar(metadata['portrait'])
-        if slide['layout'] != 'speaker' or not re.fullmatch(r'portraits/[a-z0-9-]+\.(jpg|jpeg|png|webp)', portrait):
+        if slide['layout'] != 'speaker' or not re.fullmatch(PORTRAIT_PATH, portrait):
             raise ValueError('portrait benötigt das Layout speaker und eine lokale Datei unter portraits/.')
         slide['portrait'] = portrait
+    if slide['layout'] == 'picture':
+        picture = scalar(metadata.get('picture', ''))
+        alt = scalar(metadata.get('picture-alt', ''))
+        if not re.fullmatch(r'pictures/[A-Za-z0-9][A-Za-z0-9 ._-]*\.(svg|jpg|jpeg|png|webp)', picture) or not alt.strip():
+            raise ValueError('Layout picture benötigt eine lokale Datei unter pictures/ und picture-alt.')
+        slide['picture'] = picture
+        slide['picture-alt'] = alt
+    elif {'picture', 'picture-alt'} & metadata.keys():
+        raise ValueError('picture und picture-alt benötigen das Layout picture.')
 
     preamble, parts = sections(rows[end + 1:], '## ')
     introduction = block_text(preamble).splitlines()
@@ -144,11 +156,14 @@ def _parse_slide(text):
                     attributes.append(card_rows.pop(0)[2:])
                 item = {'title': title, 'text': block_text(card_rows)}
                 item.update({key: scalar(value) for key, value in
-                             key_values(attributes, {'number', 'url'}).items()})
+                             key_values(attributes, {'number', 'url', 'portrait'}).items()})
                 if not title or not item['text']:
                     raise ValueError('Jede Karte braucht einen Titel und Text.')
-                if 'url' in item and not re.fullmatch(r'https?://[^\s<>"\x27]+', item['url']):
-                    raise ValueError('Karten-URLs müssen absolute HTTP(S)-URLs sein.')
+                if 'url' in item and not (re.fullmatch(r'https?://[^\s<>"\x27]+', item['url'])
+                                          or re.fullmatch(MAILTO, item['url'])):
+                    raise ValueError('Karten-URLs müssen absolute HTTP(S)-URLs oder einfache mailto-Links sein.')
+                if 'portrait' in item and not (slide['layout'] == 'closing' and re.fullmatch(PORTRAIT_PATH, item['portrait'])):
+                    raise ValueError('Kartenporträts benötigen das Layout closing und eine lokale Datei unter portraits/.')
                 slide['items'].append(item)
         elif name == 'Code':
             slide['code'] = fenced_text(content, 'text')
@@ -156,9 +171,10 @@ def _parse_slide(text):
             slide['diagram'] = json.loads(fenced_text(content, 'json'))
         else:
             raise ValueError(f'Unbekannter Abschnitt: {name}')
-    for key in ('takeaway', 'notes'):
-        if not slide.get(key):
-            raise ValueError(f'Kernaussage oder Sprechernotizen fehlen ({key}).')
+    if not slide.get('notes'):
+        raise ValueError('Sprechernotizen fehlen.')
+    if not slide.get('takeaway'):
+        slide.pop('takeaway', None)
     if slide['layout'] == 'platform':
         validate_diagram(slide.get('diagram'))
     elif 'diagram' in slide:
@@ -200,6 +216,11 @@ def load_deck(root=ROOT):
         slide = parse_slide(path.read_text(encoding='utf-8'), path.name)
         if 'portrait' in slide and not (root / slide['portrait']).is_file():
             raise ValueError(f'{path.name}: Porträtdatei fehlt: {slide["portrait"]}')
+        for item in slide.get('items', []):
+            if 'portrait' in item and not (root / item['portrait']).is_file():
+                raise ValueError(f'{path.name}: Porträtdatei fehlt: {item["portrait"]}')
+        if 'picture' in slide and not (root / slide['picture']).is_file():
+            raise ValueError(f'{path.name}: Bilddatei fehlt: {slide["picture"]}')
         if slide['id'] in ids:
             raise ValueError(f'{path.name}: Doppelte Folien-ID {slide["id"]}')
         ids.add(slide['id'])

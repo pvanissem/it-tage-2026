@@ -38,7 +38,11 @@ class DeckStructure(unittest.TestCase):
 
     def test_offline_dependencies_and_no_internal_links(self):
         resources = [a.get('src') or a.get('href') for tag, a in self.elements if tag in {'script', 'link', 'img'}]
-        self.assertEqual(resources, ['deck.css', 'deck.js', 'portraits/patrick.jpeg'])
+        self.assertEqual(resources, ['deck.css', 'deck.js', 'pictures/it-tage-2026-cover.svg',
+                                      'portraits/lofi.png', 'portraits/patrick.jpeg',
+                                     'pictures/agent.png', 'pictures/sandbox-isolation.svg',
+                                     'pictures/kisssdd-de.jpg', 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png',
+                                     'portraits/lofi.png', 'portraits/patrick.jpeg'])
         for path in resources:
             self.assertTrue((ROOT / path).is_file())
         for internal in ['confluence.hv.devk.de', 'git.hv.devk.de', 'jira.devk.me', 'nexus.hv.devk.de']:
@@ -60,14 +64,46 @@ class DeckStructure(unittest.TestCase):
                 self.assertIn('noopener', a['rel'])
 
     def test_notes_sources_and_timing(self):
-        sources_file = ROOT / 'SOURCES.md'  # internal, not in the public repo
-        source_ids = set(re.findall(r'^\| (\w\d\d) \|', sources_file.read_text(), re.M)) if sources_file.exists() else None
+        source_ids = set(re.findall(r'^\| (\w\d\d) \|', (ROOT / 'SOURCES.md').read_text(), re.M))
         for slide in DATA['slides']:
             self.assertGreater(len(slide['notes']), 60)
-            if source_ids is not None:
-                self.assertTrue(set(slide['sources']).issubset(source_ids), slide['id'])
-        self.assertEqual(sum(s['minutes'] for s in DATA['slides']), 43)
-        self.assertEqual(next(s['minutes'] for s in DATA['slides'] if s['id'] == 'live-demo'), 8)
+            self.assertTrue(set(slide['sources']).issubset(source_ids), slide['id'])
+        self.assertEqual(sum(s['minutes'] for s in DATA['slides']), 40)
+        self.assertEqual(sum(s['minutes'] for s in DATA['slides'] if s['chapter'] == 'Enablement'), 10)
+
+    def test_speaker_handoffs_match_the_next_slide(self):
+        slides = DATA['slides']
+        names = []
+        for slide in slides:
+            speaker, sep, body = slide['notes'].partition('\n\n')
+            self.assertIn(speaker, ('Sprecher: Patrick', 'Sprecher: Lofi'), slide['id'])
+            self.assertTrue(sep and body.strip(), slide['id'])
+            names.append(speaker.split(': ')[1])
+        for i, slide in enumerate(slides):
+            with self.subTest(slide=slide['id']):
+                targets = re.findall(r'^Übergabe an (\w+): .+', slide['notes'], re.M)
+                switching = i + 1 < len(slides) and names[i] != names[i + 1]
+                self.assertEqual(targets, [names[i + 1]] if switching else [])
+                if switching:
+                    self.assertTrue(slide['notes'].split('\n\n')[-1].startswith('Übergabe an '))
+
+    def test_note_paragraphs_and_handoff_are_rendered_and_escaped(self):
+        from build import render_note_text
+        self.assertEqual(
+            render_note_text('Sprecher: Patrick\n\nAuf <Code> zeigen.\n\nÜbergabe an Lofi: Machst du weiter?'),
+            '<p class="note-speaker"><strong>Sprecher: Patrick</strong></p>'
+            '<p>Auf &lt;Code&gt; zeigen.</p>'
+            '<p class="note-handoff"><strong>Übergabe an Lofi:</strong> Machst du weiter?</p>',
+        )
+
+    def test_enablement_replaces_live_demo(self):
+        slides = DATA['slides']
+        ids = [s['id'] for s in slides]
+        start = ids.index('enablement')
+        self.assertEqual(ids[start - 1:start + 3], ['leitplanken', 'enablement', 'sdd', 'kisssdd-prozess'])
+        self.assertTrue(all(s['chapter'] == 'Enablement' for s in slides[start:start + 3]))
+        self.assertNotIn('live-demo', ids)
+        self.assertNotIn('demo-fallback', ids)
 
     def test_html_is_generated_from_current_data(self):
         import build
@@ -77,20 +113,33 @@ class DeckStructure(unittest.TestCase):
     def test_footer_uses_speakers_and_overview_retains_version(self):
         self.assertIn(DATA['version'], self.markup)
         footers = re.findall(r'<footer class="slide-footer">(.*?)</footer>', self.markup)
-        self.assertEqual(len(footers), len(DATA['slides']))
+        self.assertEqual(len(footers), sum(s['layout'] != 'hero' for s in DATA['slides']))
         for footer in footers:
             self.assertIn(DATA['speakers'], footer)
             self.assertNotIn('Draft', footer)
         import build
-        rendered = build.render_slide(DATA['slides'][0], 1, len(DATA['slides']), 'Namen <hier>')
+        rendered = build.render_slide(DATA['slides'][1], 2, len(DATA['slides']), 'Namen <hier>')
         self.assertIn('Namen &lt;hier&gt;', rendered)
+
+    def test_title_slide_uses_event_cover_without_regular_branding(self):
+        import build
+        title = DATA['slides'][0]
+        self.assertEqual((title['id'], title['layout']), ('shift-happens', 'hero'))
+        rendered = build.render_slide(title, 1, len(DATA['slides']), DATA['speakers'])
+        self.assertIn('alt="IT-Tage 2026"', rendered)
+        self.assertIn('<p class="cover-speakers">Dr. Lofi Dewanto und Patrick van Issem</p>', rendered)
+        self.assertIn(f'<h1 id="title-1">{build.lines(title["title"])}</h1>', rendered)
+        self.assertIn(build.lines(title['lead']), rendered)
+        self.assertIn(build.render_note_text(title['notes']), rendered)
+        for regular in ('slide-brand', 'slide-footer', 'class="card'):
+            self.assertNotIn(regular, rendered)
 
     def test_speaker_slides_follow_the_title_and_use_local_portraits(self):
         title, lofi, patrick, *_ = DATA['slides']
         self.assertEqual([title['id'], lofi['id'], patrick['id']],
                          ['shift-happens', 'speaker-lofi', 'speaker-patrick'])
         self.assertEqual([(s['layout'], s['minutes']) for s in (lofi, patrick)], [('speaker', 1)] * 2)
-        self.assertIn('portrait-placeholder">Foto folgt', self.markup)
+        self.assertIn('<img class="speaker-portrait" src="portraits/lofi.png" alt="Porträt von Dr. Lofi Dewanto">', self.markup)
         self.assertIn('alt="Porträt von Patrick van Issem"', self.markup)
         self.assertNotIn('397120563', self.markup)
         self.assertTrue((ROOT / patrick['portrait']).read_bytes().startswith(b'\xff\xd8\xff'))
@@ -110,30 +159,74 @@ class DeckStructure(unittest.TestCase):
         self.assertIn('S20', slides['ki-als-turbo']['sources'])
         self.assertIn('S21', slides['ki-als-turbo']['sources'])
         self.assertIn('S20', slides['warum-devkcode']['sources'])
-        self.assertIn('12.11.', slides['was-2026-entstanden-ist']['notes'])
-        self.assertEqual(slides['was-2026-entstanden-ist']['items'][0]['number'], '8')
 
-    def test_kickoff_outlook_distinguishes_focus_experiment_and_open_questions(self):
+    def test_outlook_covers_toe_and_closes_with_the_ide_screenshot(self):
         slides = {slide['id']: slide for slide in DATA['slides']}
         outlook = slides['naechster-schritt']
-        self.assertEqual([item['title'] for item in outlook['items']],
-                         ['Im Fokus', 'Im Experiment', 'Noch offen'])
+        self.assertEqual([item['title'] for item in outlook['items']], ['Technologie', 'Organisation', 'Umfeld'])
+        main_ids = [s['id'] for s in DATA['slides'] if not s.get('backup')]
+        self.assertEqual(main_ids[-5:], ['kisssdd-prozess', 'naechster-schritt', 'ide-ausblick', 'fragen', 'vielen-dank'])
+        self.assertEqual(slides['ide-ausblick']['chapter'], 'Ausblick')
+        self.assertEqual(slides['ide-ausblick']['picture'], 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png')
         for slide_id in ('team-im-aufbau', 'unser-auftrag', 'opencode-devkcode', 'sdd', 'naechster-schritt'):
             self.assertIn('S24', slides[slide_id]['sources'])
         self.assertNotIn('478449336', self.markup)
         self.assertNotRegex(self.markup, r'\bDMS\b')
         self.assertNotIn('Pilot ab Januar', ' '.join(item['text'] for item in outlook['items']))
 
+    def test_thank_you_is_last_and_replaces_all_backups(self):
+        self.assertFalse(any(s.get('backup') for s in DATA['slides']))
+        slide = DATA['slides'][-1]
+        self.assertEqual(slide['id'], 'vielen-dank')
+        self.assertEqual(slide['title'], 'Vielen Dank für eure Aufmerksamkeit')
+        self.assertEqual([(i['portrait'], i['url']) for i in slide['items']],
+                         [('portraits/lofi.png', 'mailto:blasiuslofi.dewanto@devk.de'),
+                          ('portraits/patrick.jpeg', 'mailto:patrick.vanissem@devk.de')])
+        contact_links = [a['href'] for tag, a in self.elements if tag == 'a' and a['href'].startswith('mailto:')]
+        self.assertEqual(contact_links, [i['url'] for i in slide['items']])
+
     def test_devrel_intro_precedes_the_devk_specific_context(self):
         slides = DATA['slides']
         ids = [slide['id'] for slide in slides]
         intro = ids.index('was-ist-devrel')
-        self.assertEqual(ids[intro - 1:intro + 2], ['die-eigentliche-frage', 'was-ist-devrel', 'was-ihr-mitnehmt'])
-        self.assertLess(ids.index('was-ist-devrel'), ids.index('unser-auftrag'))
+        self.assertEqual(ids[intro - 2:intro + 4],
+                         ['gesamtkontext', 'die-eigentliche-frage', 'was-ist-devrel',
+                          'plattform-kontext', 'team-im-aufbau', 'unser-auftrag'])
         self.assertEqual(slides[intro]['chapter'], 'Auftakt')
         self.assertEqual(slides[intro]['minutes'], 1)
         self.assertIn('S25', slides[intro]['sources'])
         self.assertNotIn('275058113', self.markup)
+
+    def test_alarm_slide_position_and_layout(self):
+        ids = [slide['id'] for slide in DATA['slides']]
+        position = ids.index('roter-alarm')
+        self.assertEqual(ids[position - 1:position + 5],
+                         ['was-wir-gehoert-haben', 'roter-alarm', 'agent-ueberblick',
+                          'ki-als-turbo', 'was-ist-ein-agent', 'von-needs-zu-hilfen'])
+        alarm = next(a for tag, a in self.elements if tag == 'section' and a['id'] == 'roter-alarm')
+        self.assertIn('alarm', alarm['class'].split())
+        self.assertEqual(alarm['data-minutes'], '1')
+
+    def test_developer_journey_connects_needs_analysis_to_cloud_hurdles(self):
+        slides = DATA['slides']
+        ids = [slide['id'] for slide in slides]
+        position = ids.index('developer-journey')
+        self.assertEqual(ids[position - 1:position + 2],
+                         ['needs-statt-annahmen', 'developer-journey', 'was-wir-gehoert-haben'])
+        self.assertEqual(slides[position]['chapter'], 'Cloud & Needs')
+
+    def test_agent_intro_renders_a_picture_with_alt_text(self):
+        slide = next(s for s in DATA['slides'] if s['id'] == 'agent-ueberblick')
+        self.assertEqual(slide['title'], 'Was ist ein Agent?')
+        self.assertTrue(any(tag == 'img' and a.get('src') == slide['picture'] and a.get('alt') == slide['picture-alt']
+                            for tag, a in self.elements))
+
+    def test_shift_happens_chapter_covers_the_turn_to_ai(self):
+        sections = [a for tag, a in self.elements if tag == 'section']
+        self.assertEqual([a['id'] for a in sections if a['data-chapter'] == 'Shift Happens'],
+                         ['roter-alarm', 'agent-ueberblick', 'ki-als-turbo',
+                          'was-ist-ein-agent', 'von-needs-zu-hilfen'])
+        self.assertNotIn('Der Shift', {a['data-chapter'] for a in sections})
 
     def test_one_markdown_source_per_slide(self):
         files = list((ROOT / 'slides').glob('*.md'))
@@ -146,7 +239,10 @@ class DeckStructure(unittest.TestCase):
         commands = [row.strip()[2:] for row in script.splitlines() if row.strip()]
         self.assertEqual(commands, ['python3 -B build.py', 'python3 -B test_deck.py',
                                     'mkdir public', 'cp index.html deck.css deck.js public/',
-                                    'mkdir public/portraits', 'cp portraits/patrick.jpeg public/portraits/'])
+                                     'mkdir public/portraits', 'cp portraits/patrick.jpeg portraits/lofi.png public/portraits/',
+                                     'mkdir public/pictures',
+                                       'cp pictures/it-tage-2026-cover.svg pictures/agent.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/',
+                                      'cp "pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png" public/pictures/'])
         self.assertIn('    publish: public\n', config)
         self.assertIn('    access: developer\n', config)
         self.assertIn("    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'", config)
@@ -168,9 +264,17 @@ class DeckStructure(unittest.TestCase):
         self.assertEqual(elements['notes']['aria-controls'], 'notes-panel')
         self.assertIn('html.enhanced:fullscreen #deck{bottom:0}', (ROOT / 'deck.css').read_text())
 
+    def test_presenter_controls_are_progressively_enhanced(self):
+        elements = {a['id']: a for _, a in self.elements if 'id' in a}
+        self.assertIn('present', elements)
+        self.assertIn('hidden', elements['stop-presenting'])
+        self.assertIn('hidden', elements['presenter-help'])
+        self.assertIn('hidden', elements['next-preview'])
+        self.assertIn('inert', elements['next-preview-frame'])
+        for slide in DATA['slides']:
+            self.assertEqual(elements[slide['id']]['data-slide-id'], slide['id'])
+
     def test_platform_context(self):
-        ids = [s['id'] for s in DATA['slides']]
-        self.assertEqual(ids.index('plattform-kontext') + 1, ids.index('unser-auftrag'))
         slide = next(s for s in DATA['slides'] if s['id'] == 'plattform-kontext')
         self.assertIn('U02', slide['sources'])
         self.assertEqual(len(slide['diagram']['products']), 5)
@@ -221,6 +325,16 @@ class MarkdownSource(unittest.TestCase):
         self.assertEqual(slide['sources'], ['S01', 'U02'])
         self.assertEqual(slide['minutes'], 1)
         self.assertNotIn('backup', slide)
+
+    def test_missing_or_empty_takeaway_is_not_rendered(self):
+        import build
+        for replacement in ('', '## Kernaussage\n\n'):
+            with self.subTest(replacement=replacement):
+                slide = parse_slide(SAMPLE_SLIDE.replace('## Kernaussage\n\nEine klare Aussage.\n\n', replacement))
+                self.assertNotIn('takeaway', slide)
+                rendered = build.render_slide(slide, 1, 1, DATA['speakers'])
+                self.assertNotIn('class="takeaway"', rendered)
+                self.assertIn('Notizen für die Vortragenden.', rendered)
 
     def test_cards_numbers_links_and_line_breaks(self):
         cards = '''## Karten
@@ -280,7 +394,9 @@ Zweite Textzeile
 
     def test_rejects_malformed_cards_and_unsafe_urls(self):
         for content in ['Kein Kartentitel', '### Titel', '### Titel\n> number: 1\n> number: 2\nText',
-                        '### Titel\n> url: javascript:alert(1)\nText']:
+                        '### Titel\n> url: javascript:alert(1)\nText',
+                        '### Titel\n> url: mailto:kontakt@example.org?bcc=other@example.org\nText',
+                        '### Titel\n> portrait: portraits/person.png\nText']:
             with self.subTest(content=content), self.assertRaises(ValueError):
                 parse_slide(SAMPLE_SLIDE.replace('## Kernaussage', '## Karten\n' + content + '\n\n## Kernaussage'))
 
@@ -329,36 +445,68 @@ Zweite Textzeile
 
 MOCK_DOM = r'''
 class Element {
-  constructor(id='') { this.id=id; this.hidden=false; this.attrs={}; this.style={}; this.handlers={}; this.dataset={}; this.innerHTML=''; this.textContent=''; }
+  constructor(id='') { this.id=id; this.hidden=false; this.attrs={}; this.style={setProperty(k,v){this[k]=v;}}; this.handlers={}; this.dataset={}; this.innerHTML=''; this.textContent=''; this.children=[]; }
   setAttribute(k,v) { this.attrs[k]=v; }
+  removeAttribute(k) { if(k==='id') this.id=''; else delete this.attrs[k]; }
+  replaceChildren(...children) { this.children=children; }
   addEventListener(k,fn) { this.handlers[k]=fn; }
   focus() { globalThis.focused=this.id; }
   closest() { return null; }
 }
 const elements={};
-for (const id of ['deck','prev','next','counter','progress','note-content','notes','close-notes','fullscreen','print','overview','close-overview','notice','notes-panel','overview-dialog']) elements[id]=new Element(id);
+for (const id of ['deck','prev','next','counter','progress','note-content','notes','close-notes','fullscreen','print','overview','close-overview','notice','notes-panel','overview-dialog','present','stop-presenting','presenter-help','next-preview','next-preview-title','next-preview-frame']) elements[id]=new Element(id);
 elements.deck.clientWidth=1600; elements.deck.clientHeight=900;
 elements['notes-panel'].hidden=true;
+elements['next-preview'].hidden=true;
+elements['next-preview-frame'].hidden=true;
+elements['next-preview-frame'].clientWidth=320;
 const slides=slideData.map(s=> {
   const e=new Element(s.id);
   e.querySelector=selector=> selector==='h1' ? {innerText:s.title} : {innerHTML:s.notes};
+  e.cloneNode=()=>{
+    const clone=new Element(e.id);
+    clone.hidden=e.hidden;
+    clone.dataset.slideId=e.id;
+    const heading=Object.assign(new Element('title'), {innerText:s.title});
+    clone.setAttribute('aria-labelledby',heading.id);
+    clone.querySelectorAll=()=>[heading];
+    clone.querySelector=selector=> selector==='h1' ? heading : {remove(){clone.notesRemoved=true;}};
+    return clone;
+  };
   return e;
 });
 const buttons=slides.map(s=> {const e=new Element(); e.dataset.slide=s.id; return e;});
 elements['overview-dialog'].querySelectorAll=()=>buttons;
 elements['overview-dialog'].showModal=function(){this.open=true};
 elements['overview-dialog'].close=function(){this.open=false};
-const controls=new Element(); const docHandlers={}; const winHandlers={};
+const controls=new Element(); const docHandlers={}; const winHandlers={}; const classes=new Set();
+controls.offsetHeight=80;
 globalThis.document={
   querySelectorAll:()=>slides, querySelector:()=>controls, getElementById:id=>elements[id],
-  documentElement:{classList:{add(){}}, style:{setProperty(k,v){globalThis.lastScale=v;}}},
+  documentElement:{classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}, style:{setProperty(k,v){if(k==='--scale')globalThis.lastScale=v;}}},
   addEventListener:(k,fn)=>{docHandlers[k]=fn;}
 };
-globalThis.location={hash:initialHash};
+const origin = offlineTest ? 'null' : 'https://example.test';
+globalThis.location={hash:initialHash,search:asPresenter?'?presenter=':'',origin,protocol:offlineTest?'file:':'https:',href:offlineTest?'file:///index.html':'https://example.test/index.html'};
 globalThis.history={replaceState:(a,b,url)=>{if(failHistory)throw Error('file'); location.hash=url;}};
-globalThis.window={addEventListener:(k,fn)=>{winHandlers[k]=fn;},print:()=>{globalThis.printed=true;}};
+// QuickJS exposes ECMAScript but not the browser URL or Window APIs.
+globalThis.URLSearchParams=class { constructor(search){this.search=search;} has(k){return this.search===`?${k}=`;} };
+globalThis.URL=class {
+  constructor(base){this.base=base;this.hash='';this.searchParams={set:(k,v)=>{this.query=`?${k}=${v}`;}};}
+  get href(){return `${this.base}${this.query}#${this.hash}`;}
+};
+const sent=[];
+const peer={closed:false,postMessage:(data,target)=>sent.push({...data,target}),close(){this.closed=true;},focus(){this.focused=true;}};
+let popupUrl, popupBlocked=false, watch;
+globalThis.window={addEventListener:(k,fn)=>{winHandlers[k]=fn;},print:()=>{globalThis.printed=true;},
+  opener:asPresenter?peer:null,open:url=>{popupUrl=url;return popupBlocked?null:peer;}};
 globalThis.setTimeout=()=>1; globalThis.clearTimeout=()=>{};
+globalThis.setInterval=fn=>{watch=fn; return 1;}; globalThis.clearInterval=()=>{watch=null;};
 globalThis.focused=''; globalThis.printed=false;
+function receive(type,value,source=peer,messageOrigin=origin) {
+  winHandlers.message({data:{slideDeck:type,value},source,origin:messageOrigin});
+}
+function lastMessage(){return sent[sent.length-1];}
 function key(k, opts={}) {
   docHandlers.keydown({key:k,target:{closest:()=>null},preventDefault(){},...opts});
 }
@@ -368,10 +516,11 @@ function check(ok,msg){if(!ok) throw Error(msg);}
 
 @unittest.skipUnless(importlib.util.find_spec('quickjs'), 'Optional quickjs not installed; structure tests still run')
 class JavaScriptState(unittest.TestCase):
-    def context(self, initial_hash='', fail_history=False):
+    def context(self, initial_hash='', fail_history=False, presenter=False, offline=False):
         import quickjs
         ctx = quickjs.Context()
         ctx.eval('const slideData=' + json.dumps(DATA['slides']) + '; const initialHash=' + json.dumps(initial_hash) + '; const failHistory=' + str(fail_history).lower() + ';')
+        ctx.eval(f'const asPresenter={json.dumps(presenter)}; const offlineTest={json.dumps(offline)};')
         ctx.eval(MOCK_DOM)
         ctx.eval((ROOT / 'deck.js').read_text())
         return ctx
@@ -406,8 +555,8 @@ class JavaScriptState(unittest.TestCase):
         ''')
 
     def test_hash_and_file_history_fallback(self):
-        ctx = self.context('#live-demo', True)
-        ctx.eval("check(!slides.find(s=>s.id==='live-demo').hidden,'deep link'); key('ArrowRight'); check(location.hash==='demo-fallback','history fallback');")
+        ctx = self.context('#sdd', True)
+        ctx.eval("check(!slides.find(s=>s.id==='sdd').hidden,'deep link'); key('ArrowRight'); check(location.hash==='kisssdd-prozess','history fallback');")
         self.context('#%invalid').eval("check(!slides[0].hidden,'malformed hash');")
         self.context('#unknown').eval("check(!slides[0].hidden,'unknown hash');")
 
@@ -422,6 +571,92 @@ class JavaScriptState(unittest.TestCase):
           buttons[5].handlers.click(); check(!slides[5].hidden,'overview jump');
           check(!elements['overview-dialog'].open,'overview close');
           elements.print.handlers.click(); check(printed,'print invoked');
+        ''')
+
+    def test_audience_waits_for_speaker_and_owns_slide_state(self):
+        self.context('#agent-ueberblick').eval('''
+          key('n');
+          elements.present.handlers.click();
+          check(popupUrl===`${location.origin}/index.html?presenter=#agent-ueberblick`,'popup opens on current slide');
+          check(!classes.has('audience'),'keep interface until popup is ready');
+          key('ArrowRight');
+          const current=slides.findIndex(s=>!s.hidden);
+          receive('ready',null,{});
+          receive('ready',null,peer,'https://different.test');
+          check(!classes.has('audience'),'reject unrelated source and origin');
+          receive('ready');
+          check(classes.has('audience') && elements['notes-panel'].hidden,'audience only shows slides');
+          check(sent[0].value===slides[current].id && sent[0].target===location.origin,'sync latest slide after load');
+          key('n'); key('o');
+          check(elements['notes-panel'].hidden && !elements['overview-dialog'].open,'no overlays in audience');
+          receive('step',1); receive('step',1);
+          check(lastMessage().value===slides[current+2].id,'rapid speaker advances are relative');
+          receive('jump','unknown'); check(!slides[current+2].hidden,'reject invalid slide');
+          key('Home'); check(lastMessage().value===slides[0].id,'sync audience keys');
+          location.hash='#sdd'; winHandlers.hashchange();
+          check(lastMessage().value==='sdd','sync audience deep links');
+          receive('stop');
+          check(peer.closed && !classes.has('audience') && focused==='present','speaker can end presentation');
+        ''')
+
+    def test_presenter_shows_notes_and_sends_navigation_requests_offline(self):
+        self.context('#sdd', presenter=True, offline=True).eval('''
+          check(classes.has('presenter') && !elements['notes-panel'].hidden,'speaker sees notes');
+          check(!elements['stop-presenting'].hidden,'speaker has explicit exit');
+          check(sent[0].slideDeck==='ready' && sent[0].target==='*','file origin handshake');
+          key('n'); key('Escape'); check(!elements['notes-panel'].hidden,'notes stay visible');
+          key('ArrowRight'); key('ArrowRight');
+          check(sent.length===3 && sent.slice(1).every(m=>m.slideDeck==='step' && m.value===1),'send relative steps');
+          receive('slide','kisssdd-prozess',{});
+          check(location.hash==='#sdd','reject unrelated file window');
+          receive('slide','kisssdd-prozess');
+          check(location.hash==='#kisssdd-prozess','speaker follows audience');
+          check(elements['note-content'].innerHTML===slideData.find(s=>s.id==='kisssdd-prozess').notes,'new notes match slide');
+          check(sent.length===3,'no echo loop');
+          key('o'); buttons[0].handlers.click();
+          check(lastMessage().slideDeck==='jump' && lastMessage().value===slides[0].id,'overview can drive audience');
+          elements['stop-presenting'].handlers.click(); check(lastMessage().slideDeck==='stop','send stop request');
+        ''')
+
+    def test_next_slide_preview_tracks_navigation_and_ends_on_last_slide(self):
+        self.context('#leitplanken', presenter=True).eval('''
+          const frame=elements['next-preview-frame'];
+          check(!elements['next-preview'].hidden && !frame.hidden,'speaker preview shows');
+          check(frame.children[0].dataset.slideId==='enablement','preview uses next slide and keeps layout');
+          check(!frame.children[0].id && !frame.children[0].querySelector('h1').id,'clones omit document IDs');
+          check(frame.children[0].notesRemoved && !frame.children[0].hidden,'only folio graphic cloned');
+          check(frame.style['--preview-scale']==='0.2','thumbnail fits frame');
+          receive('slide','sdd');
+          check(frame.children[0].dataset.slideId==='kisssdd-prozess','preview follows sync jump');
+          frame.clientWidth=160; winHandlers.resize();
+          check(frame.style['--preview-scale']==='0.1','thumbnail fits after resize');
+          receive('slide','vielen-dank');
+          check(frame.hidden && frame.children.length===0,'no clone after final slide');
+          check(elements['next-preview-title'].textContent==='Keine weitere Folie.','explicit final state');
+          receive('slide','fragen');
+          check(!frame.hidden && frame.children[0].dataset.slideId==='vielen-dank','preview returns when going back');
+        ''')
+        self.context().eval('''
+          key('n');
+          check(elements['next-preview'].hidden,'ordinary notes do not show preview');
+          elements.present.handlers.click(); receive('ready');
+          check(elements['next-preview-frame'].children.length===0,'audience does not create preview');
+        ''')
+
+    def test_blocked_or_manually_closed_popup_leaves_navigation_available(self):
+        self.context().eval('''
+          popupBlocked=true; elements.present.handlers.click();
+          check(!elements.notice.hidden && !classes.has('audience'),'blocked popup is reported without changing view');
+          popupBlocked=false; elements.present.handlers.click(); receive('ready');
+          peer.closed=true; watch();
+          check(!classes.has('audience') && !watch,'window close restores normal view');
+          key('ArrowRight'); check(!slides[1].hidden,'normal navigation still works');
+        ''')
+
+    def test_escape_exits_audience_outside_fullscreen(self):
+        self.context().eval('''
+          elements.present.handlers.click(); receive('ready');
+          key('Escape'); check(peer.closed && !classes.has('audience'),'escape ends presentation');
         ''')
 
     def test_modifiers_resize_and_touch(self):

@@ -6,27 +6,30 @@ minutes: 1
 sources: [S02, S03, S23, S24]
 ---
 
-# Wir arbeiten mit den Teams,
-ohne ihnen die Arbeit abzunehmen.
+# So unterstützen wir Produktteams bei der Cloud Migration
 
 ## Karten
 
-### Teams selbstständig machen
+### Bei der Umsetzung helfen
 
-Hürden im Arbeitsalltag verstehen
-Wege, Werkzeuge und Beispiele empfehlen
-Bei Bedarf vormachen und mitarbeiten
+Klären, wo das Team feststeckt
+Passende Werkzeuge und Beispiele empfehlen
+Bei Bedarf eine Zeit lang mitarbeiten
 
 ### Produkt- und Plattformteams verbinden
 
-Passende Angebote und Kontakte finden
-Erfahrungen zwischen Teams teilen
-Hürden an Plattformteams zurückmelden
+Die richtigen Ansprechpartner finden
+Beispiele aus anderen Teams weitergeben
+Hürden an die zuständigen Plattformteams melden
 
 ## Kernaussage
 
-DevRel empfiehlt Wege. Das Produktteam bleibt für Umsetzung und Betrieb verantwortlich.
+Für Umsetzung und Betrieb bleibt das Produktteam verantwortlich.
 
 ## Sprechernotizen
 
-Lofi: In der Vorstellung vom Juli standen Cloud-Begleitung und Wissensaustausch im Mittelpunkt. Der Kickoff hat das Rollenverständnis konkretisiert: nicht nur beraten, sondern bei Bedarf eine Zeit lang mitarbeiten. DevRel erklärt bestehende Vorgaben, setzt aber selbst keine verbindlichen Standards und schreibt keine Werkzeuge vor. Die Überschrift ist eine redaktionelle Kurzfassung, kein verabschiedeter Leitsatz. Als Nächstes zeigen wir, wie wir mit den Teams über ihren Arbeitsalltag gesprochen haben.
+Sprecher: Lofi
+
+Den Unterschied betonen: DevRel berät, vermittelt und arbeitet bei Bedarf praktisch mit. Das Produktteam bleibt für Umsetzung und Betrieb verantwortlich. Wir erklären bestehende Vorgaben und empfehlen Werkzeuge, schreiben sie aber nicht vor.
+
+Übergabe an Patrick: „Patrick, wie habt ihr herausgefunden, an welchen Stellen die Teams Unterstützung brauchen?“

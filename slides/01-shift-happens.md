@@ -22,8 +22,12 @@ Fachgebietsleiter · Plattformteam DevRel
 
 ## Kernaussage
 
-Unser Auftrag: Teams in die Cloud begleiten. KI kommt als Werkzeug dazu.
+Wie wir Produktteams beim Cloud-Einstieg begleiten und wo KI-Agenten dabei helfen.
 
 ## Sprechernotizen
 
-Patrick eröffnet: Wir wollten Entwickler auf dem Weg in die Cloud begleiten. Dann kam die KI mitten in diese Reise. Heute zeigen wir keinen abgeschlossenen Transformationsbericht, sondern unseren Weg, konkrete Werkzeuge und das, was wir daraus lernen. Danach an Lofi für die kurze Vorstellungsrunde übergeben.
+Sprecher: Patrick
+
+Mit unserem Auftrag einsteigen: Produktteams beim Wechsel in die Cloud begleiten. Kurz darauf kam die Frage dazu, wo KI bei dieser Arbeit helfen kann. Heute zeigen wir, was wir ausprobiert haben und wo das Team weiterhin selbst entscheiden muss.
+
+Übergabe an Lofi: „Bevor wir einsteigen: Lofi, magst du dich kurz vorstellen?“

@@ -1,0 +1,23 @@
+---
+id: agent-ueberblick
+chapter: Shift Happens
+layout: picture
+minutes: 1
+sources: [D02, S08]
+picture: pictures/agent.png
+picture-alt: Roboter als Schaubild eines KI-Agenten. Das Sprachmodell ist sein Gehirn; Nachrichten, Chatverlauf und Wissensquellen liefern Kontext. Der Ausführungsrahmen steuert die Werkzeuge, eine Sandbox begrenzt ihre Zugriffe.
+---
+
+# Was ist ein Agent?
+
+Ein Agent nutzt ein Sprachmodell, um für einen Auftrag nächste Schritte auszuwählen und bei Bedarf Werkzeuge einzusetzen.
+
+## Kernaussage
+
+Das Modell schlägt Schritte vor. Der Ausführungsrahmen legt fest, was der Agent tatsächlich tun darf.
+
+## Sprechernotizen
+
+Sprecher: Lofi
+
+Am Schaubild von Kontext zu Handlung gehen: Nachrichten, Chatverlauf und Wissensquellen liefern Kontext; das Sprachmodell schlägt nächste Schritte vor. Der Ausführungsrahmen kontrolliert die Werkzeuge, die Sandbox begrenzt die Zugriffe. Dann fragen: Wo hilft das bei der Cloud-Migration konkret?

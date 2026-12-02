@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 600">
+  <title>IT-Tage 2026 – Skyline und vernetzte Technik</title>
+  <defs>
+    <linearGradient id="facade" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#27afd2"/>
+      <stop offset="1" stop-color="#1b5998"/>
+    </linearGradient>
+    <pattern id="windows" width="13" height="16" patternUnits="userSpaceOnUse">
+      <path d="M3 3h4v7H3z" fill="#329ec7" opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <!-- Frankfurt skyline and the template's pixel motif. -->
+  <g fill="none" stroke="#3ab6dc" stroke-width="2.5" stroke-linejoin="round" opacity=".78">
+    <path d="M23 317h51V202l8-10h16v-8h23v8h11l9 8v133m-59-133h49m-42 6v101m10-101v101m10-101v101m10-101v101m10-101v60"/>
+    <path d="M146 324V179l9-10h12v-14h14v57m-25-37v68m9-66v57m17-50v-22h17v-8h27v8h15v99m-50-95v85m10-85v71m24-71v78m8-72v73"/>
+    <path d="M248 242V110l14-30 14 30v127m-28-126h28m-24-11h20m-23 16 13 14 13-14m-13 14v106m-10-102v102m20-102v83"/>
+    <path d="M283 236V135l10-12h11v-4h14l13 9v99m-42-90v79m9-92v85m11-86v100m13-95v83"/>
+    <path d="M332 224V86l8-9V34h4V6m1 28h5v44l8 7v142m-20-136v122m7-127v126m7-122v129m6-127h27v144m-19-144v117m10-117v124"/>
+    <path d="M385 221v-75l8-7h14l8 7v88m-23-90v69m14-70v91m9-66 16 13v13h11v52m-14-61v44"/>
+    <path d="M447 250V146l6-6h10v-33m0 33h14l8 6v121m-33-120v94m8-94v93m12-93v108m13-99 17 10v104m-17-82h17m-17 23h17m-17 23h17m-17 23h17"/>
+    <path d="M507 262v-68l7-9h13l9 9v77m-23-72v62m10-66v71m18 4v-64l7-8h13l8 8v72m-20-68v59m10-61v64M141 398v-82l11-12v-53h33"/>
+  </g>
+  <g fill="url(#windows)">
+    <path d="M190 170h40v80h-40zM289 139h36v83h-36zM360 100h27v118h-27zM421 185h26v46h-26zM149 255h27v104h-27z"/>
+  </g>
+  <g fill="#f5cb50">
+    <path d="M219 174h5v8h-5zM217 193h5v8h-5zM200 205h5v8h-5zM218 215h5v8h-5zM200 232h5v8h-5zM310 143h5v7h-5zM317 156h5v7h-5zM312 181h5v7h-5zM364 139h5v7h-5zM368 177h5v7h-5zM376 196h5v7h-5zM431 215h5v7h-5zM155 285h5v8h-5zM157 329h5v8h-5zM161 351h5v8h-5zM61 348h6v7h-6zM75 381h6v7h-6zM587 251h6v7h-6zM604 263h7v7h-7z"/>
+  </g>
+  <g fill="#34b4d7" opacity=".48">
+    <path d="M9 326h7v8H9zM22 344h7v8h-7zM29 333h7v8h-7zM40 325h8v8h-8zM52 334h8v8h-8zM52 350h8v8h-8zM61 329h8v8h-8zM62 359h8v8h-8zM75 344h7v8h-7zM76 370h7v8h-7zM89 356h7v8h-7zM89 380h7v8h-7zM575 257h7v8h-7zM585 265h7v8h-7zM595 241h7v8h-7zM599 253h7v8h-7zM611 247h7v8h-7zM616 270h7v8h-7zM629 263h7v8h-7zM578 388h7v8h-7zM565 389h7v8h-7zM552 401h7v8h-7z"/>
+  </g>
+
+  <!-- The white event emblem and its five connected medallions. -->
+  <path d="M145 397V283l147-43v181l-49 14V283l-80 25v94z" fill="url(#facade)"/>
+  <g stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M145 397V283l147-43v181l36 40v75m-183-139 18 5v-94l80-25v144l-15 93m-60-136v-59l62-21v105l-63 54"/>
+    <path d="M175 383v-67m15 61v-65m15 55v-53m-37 52h60m-60-17h60m-60-17h60M358 421l72 111m-16-126 93 59"/>
+  </g>
+  <g fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="4">
+    <path d="M306 244l63 14v19l-63-9zM306 280l63 8v19l-63-4zM306 317l63 1v19l-63 4zM306 354l63-7v19l-63 12zM306 391l63-15v18l-63 21z"/>
+    <path d="M385 263l40 9v14l-40-7zM385 291l40 6v14l-40-4zM385 319l40 1v14l-40 2zM385 345l40-4v14l-40 8zM385 373l40-10v14l-40 14z"/>
+    <path d="M436 275l28 6v12l-28-5zM436 299l28 5v11l-28-3zM436 321h28v12l-28 1zM436 340l28-4v12l-28 5zM436 361l28-7v11l-28 10z"/>
+  </g>
+  <g fill="#fff" font-family="Arial,sans-serif">
+    <text x="478" y="324" font-size="58">IT-Tage</text>
+    <text x="479" y="370" font-size="43">2026</text>
+  </g>
+  <g fill="#1b5998" stroke="#fff" stroke-width="3">
+    <circle cx="145" cy="465" r="37"/><circle cx="226" cy="532" r="38"/>
+    <circle cx="328" cy="556" r="38"/><circle cx="430" cy="532" r="38"/><circle cx="507" cy="465" r="37"/>
+  </g>
+  <g font-family="monospace" font-size="11" fill="#f5cb50">
+    <text x="122" y="453">&lt; code</text><text x="118" y="469">if (x) {</text><text x="126" y="485">... }</text>
+  </g>
+  <g fill="#34b4d7">
+    <path d="M216 503c-12 0-19 6-19 14 0 6 5 10 11 12l-2 7 11-7c11 0 17-5 17-13s-7-13-18-13z" fill="#fff"/>
+    <path d="M234 507c10 0 17 6 17 13 0 5-4 9-9 12l1 7-11-8c-8-1-12-5-12-11 0-8 5-13 14-13zM201 556c2-9 8-14 16-14s14 5 15 14zm31 0c1-8 6-12 13-12s12 4 14 12z"/>
+    <path d="M311 547a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm-13 33v-17q0-12 13-12 7 0 11 7l13-8 4 5-19 15v10zM403 541q32 12 54 0-6 15-27 15-20 0-27-15z"/>
+    <path d="M489 446l18 13v24l-18 10zM487 444l18-11v20l-18 12z"/>
+  </g>
+  <g fill="#f5cb50">
+    <path d="M330 534h24v30h-24v-7l12-9-5-6-7 4zM415 544l7-4 8 3 8-3 7 4-6 7h-18zM490 446l12-8v13l-12 8z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+    <path d="M407 527h17l-2 6h-12zm29 0h17l-2 6h-12zm-23-3c5-4-4-6 0-11m30 11c5-4-4-6 0-11"/>
+    <path d="M512 437l19 11v22l-19-12zM509 464l-16 9v14l16-9z" fill="#fff"/>
+  </g>
+</svg>

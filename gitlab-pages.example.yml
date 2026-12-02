@@ -12,7 +12,10 @@ publish-it-tage:
     - mkdir public
     - cp index.html deck.css deck.js public/
     - mkdir public/portraits
-    - cp portraits/patrick.jpeg public/portraits/
+    - cp portraits/patrick.jpeg portraits/lofi.png public/portraits/
+    - mkdir public/pictures
+    - cp pictures/it-tage-2026-cover.svg pictures/agent.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/
+    - cp "pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png" public/pictures/
   pages:
     publish: public
     expire_in: never

@@ -6,27 +6,28 @@ minutes: 1
 sources: [S13, S24]
 ---
 
-# OpenCode ist die Agentenbasis.
-devkcode macht sie für uns nutzbar.
+# Was OpenCode und devkcode
+jeweils übernehmen
 
 ## Karten
 
 ### OpenCode
 
-Agentischer Arbeitsablauf
-Modell, Kontext und Werkzeuge
-Interaktion im Terminal oder Web
+Steuert den Agenten und seine Werkzeuge
+Bedienung im Terminal oder im Web
 
 ### devkcode
 
-Festgelegte OpenCode-Version
-Profile und begrenzte Ausführung
-DEVK-Integration und Workflow-Regeln
+Liefert eine feste OpenCode-Version mit
+Legt Profile und Zugriffsregeln fest
+Bindet DEVK-Dienste ein
 
 ## Kernaussage
 
-OpenCode steuert die Agentenarbeit. devkcode liefert und begrenzt die Ausführungsumgebung.
+devkcode startet OpenCode in der nono-Sandbox.
 
 ## Sprechernotizen
 
-Patrick: devkcode liefert eine feste OpenCode-Version mit und startet diese in der nono-Sandbox. OpenCode ist nicht unsere Eigenentwicklung; devkcode ist der Integrations- und Ausführungsrahmen. Wir nutzen den bestehenden Stand weiter. Wer das Werkzeug langfristig verantwortet, ist laut Kickoff-Stand offen; daraus weder eine Weiterentwicklungszusage noch eine Ablösung ableiten. Den technischen Release-Stand vor dem Vortrag gesondert prüfen.
+Sprecher: Patrick
+
+Klar trennen: OpenCode ist das vorhandene Coding-Werkzeug. devkcode ist unser Ausführungsrahmen mit festgelegter Version, Profilen, DEVK-Diensten und Regeln für den Arbeitsablauf. Wer devkcode langfristig betreut, war beim Kickoff offen. Jetzt anhand der Grafik zeigen, wo die Grenzen tatsächlich greifen.

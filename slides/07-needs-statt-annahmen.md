@@ -6,33 +6,35 @@ minutes: 2
 sources: [S05, S06, S07, S23]
 ---
 
-# Erst zuhören.
-Dann Enablement bauen.
+# Wie wir den Bedarf der Teams ermittelt haben
 
-Wir gingen zu den Teams, um ihren Weg in die Cloud zu verstehen – bevor wir Schulungen planten.
+Bevor wir Schulungen planten, haben wir mit den Teams über ihren Weg in die Cloud gesprochen.
 
 ## Karten
 
-### Verstehen
+### Arbeitsalltag
 
-Produkt, Team und Weg bis Produktion
+Wie kommt eine Änderung vom lokalen Rechner in Produktion?
 
-### Hürden finden
+### Hürden
 
-Wissen, Tooling, Prozesse und Übergaben
+Wo fehlen Wissen, Werkzeuge oder klare Zuständigkeiten im neuen Betriebsmodell?
+RACI-Matrix?
 
-### Muster bündeln
+### Gemeinsame Themen
 
-Gemeinsame Themen statt isolierter Wünsche
+Welche Hürden tauchen bei mehreren Teams auf?
 
-### Zurückspiegeln
+### Abstimmung
 
-Passende Hilfen mit den Teams abstimmen
+Welche Hilfe wäre für die Teams sinnvoll?
 
 ## Kernaussage
 
-Manche Hürden brauchen Übung, andere bessere Zugänge oder klarere Abläufe.
+Ein Workshop hilft bei fehlender Übung. Für einen fehlenden Zugang brauchen wir den zuständigen Ansprechpartner.
 
 ## Sprechernotizen
 
-Patrick: Das Juli-Deck stellte die Lernstandserhebung als Grundlage für passgenaue Weiterbildung vor. Hier zeigen wir den breiteren Arbeitskontext: Ein Workshop hilft bei fehlender Übung; bei einem unklaren Zugang oder Prozess muss die zuständige Stelle mit ins Boot. Der dokumentierte Leitfaden umfasst Vorbereitung, Gespräche, Auswertung, Maßnahmen und Rückspiegelung. Die Folie verdichtet ihn auf vier Stationen. Die abgestimmte Maßnahme ist das Ziel der Rückspiegelung, kein Beleg dafür, dass alle Vorschläge umgesetzt sind. Beobachtungen nur aggregiert verwenden; keine einzelne Person oder ein Team bewerten.
+Sprecher: Patrick
+
+Die ursprüngliche Frage war: Welche Schulungen brauchen die Teams? Statt sofort einen Kurs zu bauen, haben wir in Gesprächen den ganzen Arbeitsablauf betrachtet und wiederkehrende Hürden gebündelt. Das sind Hinweise für die Planung, keine Liste bereits umgesetzter Maßnahmen. Auf der nächsten Folie den Ablauf zeigen.

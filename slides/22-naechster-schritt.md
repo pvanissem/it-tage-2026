@@ -3,32 +3,33 @@ id: naechster-schritt
 chapter: Ausblick
 layout: cards
 minutes: 1
-sources: [S24]
+sources: [S24, D02]
 ---
 
-# Als Nächstes bereiten wir
-eine erste Cloud-Begleitung vor
+# Wie geht es weiter? Drei Fragen für den nächsten Schritt
 
-Cloud, KI und Community bleiben Schwerpunkte. Das gemeinsame Ziel: weniger Hürden im Entwickleralltag.
+Technology · Organization · Environment (TOE)
 
 ## Karten
 
-### Im Fokus
+### Technologie
 
-Mit einem Produktteam klären, welche Begleitung zu seinem geplanten Cloud-Start Anfang 2027 passt.
+Brauchen wir devkcode noch, oder gibt es fertige Lösungen, die unsere Anforderungen an Sandbox, Zugriffe und Integration erfüllen?
 
-### Im Experiment
+### Organisation
 
-Einen Planning Day für die Quartalsplanung erproben. Konkrete Ziele dort erarbeiten.
+Falls keine fertige Lösung passt: Wer übernimmt Betrieb, Updates und Support für devkcode langfristig?
 
-### Noch offen
+### Umfeld
 
-Wer devkcode langfristig verantwortet und wie wir die Wirkung der Begleitung messen.
+Wie verändern sich der Markt für Coding-Agenten und die Vorgaben für Datenschutz, Sicherheit und den Einsatz externer Anbieter?
 
 ## Kernaussage
 
-Workshopstand vom 19.11. · Entwurf zur Abstimmung, keine zugesagte Roadmap.
+Nicht am Eigenbau festhalten, aber auch nicht nur Features vergleichen: Entscheidend ist, was sich sicher und dauerhaft betreiben lässt.
 
 ## Sprechernotizen
 
-Die erste Priorität ist die Vorbereitung der Cloud-Begleitung; weder das Format noch der Start sind fixiert. Der voraussichtliche Zeitpunkt Anfang 2027 betrifft den Cloud-Migrationsstart des Produktteams, nicht einen zugesagten DevRel-Piloten ab Januar. Entwicklerzufriedenheit ist das Wirkungsziel der drei Arbeitsfelder, kein separates Vorhaben. Der Planning Day ist ein Experiment, kein etablierter Prozess. Vergleichbares Teamfeedback ist eine Messidee, keine verabschiedete Kennzahl. Vor dem Vortrag den aktuellen Stand und die externe Eignung bestätigen.
+Sprecher: Patrick
+
+Die drei Fragen trennen: Welche fertige Lösung erfüllt unsere Anforderungen? Wer betreibt und unterstützt das Werkzeug dauerhaft? Welche Markt- und Sicherheitsvorgaben ändern sich? Die Entscheidung ist offen; auch bei einer fertigen Lösung bleiben Betrieb und Freigaben zu klären. Dann zur möglichen Arbeitsumgebung wechseln.

@@ -1,5 +1,6 @@
 """Generate the offline-ready deck. Python 3 standard library only."""
 import html
+import re
 from pathlib import Path
 
 from slide_source import load_deck
@@ -32,32 +33,60 @@ def render_platform(diagram):
     </div>'''
 
 
+def render_note_text(text):
+    paragraphs = []
+    for paragraph in re.split(r'\n[ \t]*\n+', text):
+        label, separator, content = paragraph.partition(': ')
+        if label == 'Sprecher' and separator:
+            paragraphs.append(f'<p class="note-speaker"><strong>{lines(paragraph)}</strong></p>')
+        elif label.startswith('Übergabe an ') and separator:
+            paragraphs.append(f'<p class="note-handoff"><strong>{esc(label)}:</strong> {lines(content)}</p>')
+        else:
+            paragraphs.append(f'<p>{lines(paragraph)}</p>')
+    return ''.join(paragraphs)
+
+
 def render_slide(slide, index, total, speakers):
     layout = slide['layout']
+    backup = ' · Backup' if slide.get('backup') else ''
+    minute = f'{slide["minutes"]} Min.' if slide['minutes'] else 'Optional'
+    notes = f'''<aside class="speaker-notes" aria-label="Sprechernotizen"><p class="note-meta">{esc(slide['chapter'])} · {minute}{backup}</p>{render_note_text(slide['notes'])}<p class="note-sources">Quellen: {esc(', '.join(slide['sources']))} · Zuordnung in SOURCES.md (nicht im Hosting-Paket).</p></aside>'''
+    slide_id = esc(slide['id'])
+    start = f'''<section class="slide {esc(layout)}" id="{slide_id}" data-slide-id="{slide_id}" aria-labelledby="title-{index}" data-chapter="{esc(slide['chapter'])}" data-minutes="{slide['minutes']}" data-backup="{str(bool(slide.get('backup'))).lower()}">'''
+    lead = f'<p class="lead">{lines(slide["lead"])}</p>' if slide.get('lead') else ''
+    if layout == 'hero':
+        names = ' und '.join(item['title'] for item in slide.get('items', [])) or speakers
+        return f'''{start}
+      <img class="cover-art" src="pictures/it-tage-2026-cover.svg" alt="IT-Tage 2026">
+      <div class="cover-copy"><p class="cover-speakers">{esc(names)}</p><h1 id="title-{index}">{lines(slide['title'])}</h1>{lead}</div>
+      {notes}
+    </section>'''
     cards = []
     for n, item in enumerate(slide.get('items', [])):
         number = f'<span class="number">{esc(item["number"])}</span>' if 'number' in item else ''
+        portrait = f'<img class="card-portrait" src="{esc(item["portrait"])}" alt="Porträt von {esc(item["title"])}">' if 'portrait' in item else ''
         heading = f'<h2>{lines(item["title"])}</h2>'
         text = f'<p>{lines(item["text"])}</p>'
         if 'url' in item:
-            text = f'<p><a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{esc(item["text"])}</a></p>'
-        cards.append(f'<div class="card card-{n + 1}">{number}{heading}{text}</div>')
+            target = '' if item['url'].startswith('mailto:') else ' target="_blank" rel="noopener noreferrer"'
+            text = f'<p><a href="{esc(item["url"])}"{target}>{esc(item["text"])}</a></p>'
+        cards.append(f'<div class="card card-{n + 1}">{portrait}{number}{heading}{text}</div>')
     items = render_platform(slide['diagram']) if layout == 'platform' else (f'<div class="items">{"".join(cards)}</div>' if cards else '')
-    lead = f'<p class="lead">{lines(slide["lead"])}</p>' if slide.get('lead') else ''
     code = f'<pre class="terminal"><code>{esc(slide["code"])}</code></pre>' if slide.get('code') else ''
-    art = '<div class="orbit" aria-hidden="true"><span>Cloud</span><span>Enablement</span><span>KI</span><i></i></div>' if layout == 'hero' else ''
+    takeaway = f'<p class="takeaway">{lines(slide["takeaway"])}</p>' if slide.get('takeaway') else ''
+    art = ''
     if layout == 'speaker':
         if 'portrait' in slide:
             art = f'<img class="speaker-portrait" src="{esc(slide["portrait"])}" alt="Porträt von {esc(slide["title"])}">'
         else:
             art = '<div class="speaker-portrait portrait-placeholder">Foto folgt</div>'
-    backup = ' · Backup' if slide.get('backup') else ''
-    minute = f'{slide["minutes"]} Min.' if slide['minutes'] else 'Optional'
-    return f'''<section class="slide {esc(layout)}" id="{esc(slide['id'])}" aria-labelledby="title-{index}" data-chapter="{esc(slide['chapter'])}" data-minutes="{slide['minutes']}" data-backup="{str(bool(slide.get('backup'))).lower()}">
+    if layout == 'picture':
+        art = f'<img class="slide-picture" src="{esc(slide["picture"])}" alt="{esc(slide["picture-alt"])}">'
+    return f'''{start}
       <header class="slide-brand">{LOGO}<span>DevRel <b> / </b> DEVK Versicherungen</span><span class="event">IT-Tage 2026 · Frankfurt</span></header>
-      <div class="slide-content"><p class="eyebrow">{esc(slide['chapter'])}{backup}</p><h1 id="title-{index}">{lines(slide['title'])}</h1>{lead}{items}{code}<p class="takeaway">{lines(slide['takeaway'])}</p></div>{art}
+      <div class="slide-content"><p class="eyebrow">{esc(slide['chapter'])}{backup}</p><h1 id="title-{index}">{lines(slide['title'])}</h1>{lead}{items}{code}{takeaway}</div>{art}
       <footer class="slide-footer"><span>Shift Happens</span><span>{esc(speakers)}</span><span>{index:02d} / {total:02d}</span></footer>
-      <aside class="speaker-notes" aria-label="Sprechernotizen"><p class="note-meta">{esc(slide['chapter'])} · {minute}{backup}</p><p>{esc(slide['notes'])}</p><p class="note-sources">Quellen: {esc(', '.join(slide['sources']))} · Zuordnung in SOURCES.md (nicht im Hosting-Paket).</p></aside>
+      {notes}
     </section>'''
 
 
@@ -77,9 +106,11 @@ def build():
 <nav class="controls" aria-label="Präsentationssteuerung" hidden>
 <div class="controls-brand">{LOGO}<span>Shift Happens <small>IT-Tage 2026 · Draft</small></span></div>
 <div class="navigation"><button id="prev" type="button" aria-label="Vorherige Folie" title="Vorherige Folie (←)">←</button><span id="counter" role="status" aria-live="polite"></span><button id="next" type="button" aria-label="Nächste Folie" title="Nächste Folie (→)">→</button></div>
-<div class="actions"><button id="overview" type="button" title="Folienübersicht (O)">Übersicht</button><button id="notes" type="button" title="Sprechernotizen (N)" aria-expanded="false" aria-controls="notes-panel">Notizen</button><button id="fullscreen" type="button" title="Vollbild (F)" aria-pressed="false">Vollbild</button><button id="print" type="button" title="Alle Folien als PDF drucken">PDF / Druck</button></div>
+<div class="actions"><button id="overview" type="button" title="Folienübersicht (O)">Übersicht</button><button id="notes" type="button" title="Sprechernotizen (N)" aria-expanded="false" aria-controls="notes-panel">Notizen</button><button id="fullscreen" type="button" title="Vollbild (F)" aria-pressed="false">Vollbild</button><button id="present" type="button" title="Sprecheransicht in einem neuen Fenster öffnen">Präsentieren</button><button id="stop-presenting" type="button" hidden>Präsentation beenden</button><button id="print" type="button" title="Alle Folien als PDF drucken">PDF / Druck</button></div>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div></nav>
-<aside id="notes-panel" aria-label="Sprechernotizen" hidden><header><h2>Sprechernotizen</h2><button id="close-notes" type="button" aria-label="Notizen schließen">×</button></header><div id="note-content"></div><p class="privacy-note">Notizen sind Teil dieser HTML-Datei, kein geschützter Privatbereich.</p></aside>
+<aside id="notes-panel" aria-label="Sprechernotizen" hidden><header><h2>Sprechernotizen</h2><button id="close-notes" type="button" aria-label="Notizen schließen">×</button></header><p id="presenter-help" class="help" hidden>Dieses Fenster auf den Sprechermonitor ziehen. Im anderen Fenster zeigt <kbd>F</kbd> die Folien im Vollbild.</p><div id="note-content"></div>
+<div id="next-preview" role="group" aria-labelledby="next-preview-heading" hidden><h3 id="next-preview-heading">Nächste Folie</h3><p id="next-preview-title"></p><div id="next-preview-frame" aria-hidden="true" inert hidden></div></div>
+<p class="privacy-note">Notizen sind Teil dieser HTML-Datei, kein geschützter Privatbereich.</p></aside>
 <dialog id="overview-dialog" aria-labelledby="overview-title"><header><div><p class="eyebrow">Shift Happens · {esc(data['version'])}</p><h2 id="overview-title">Folienübersicht</h2></div><button id="close-overview" type="button" aria-label="Übersicht schließen">×</button></header><div class="toc">{toc}</div><p class="help">← / → Navigation · N Notizen · O Übersicht · F Vollbild · Pos1 / Ende erste / letzte Folie</p></dialog>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <noscript><p class="no-js">Ohne JavaScript werden alle Folien untereinander angezeigt. Der PDF-Druck ist weiterhin möglich.</p></noscript>
