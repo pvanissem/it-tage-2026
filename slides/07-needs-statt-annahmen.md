@@ -6,9 +6,9 @@ minutes: 2
 sources: [S05, S06, S07, S23]
 ---
 
-# Wie wir den Bedarf der Teams ermittelt haben
+# Bedarf ermitteln statt Schulungen raten
 
-Bevor wir Schulungen planten, haben wir mit den Teams über ihren Weg in die Cloud gesprochen.
+Statt direkt Kurse zu bauen, haben wir uns den Arbeitsalltag der Teams angeschaut.
 
 ## Karten
 
@@ -19,7 +19,6 @@ Wie kommt eine Änderung vom lokalen Rechner in Produktion?
 ### Hürden
 
 Wo fehlen Wissen, Werkzeuge oder klare Zuständigkeiten im neuen Betriebsmodell?
-RACI-Matrix?
 
 ### Gemeinsame Themen
 
@@ -31,7 +30,7 @@ Welche Hilfe wäre für die Teams sinnvoll?
 
 ## Kernaussage
 
-Ein Workshop hilft bei fehlender Übung. Für einen fehlenden Zugang brauchen wir den zuständigen Ansprechpartner.
+Nicht jede Hürde ist ein Wissensproblem – oft fehlen schlicht Zugang, Vorlage oder klare Zuständigkeit.
 
 ## Sprechernotizen
 

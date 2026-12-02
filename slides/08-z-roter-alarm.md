@@ -12,7 +12,7 @@ So viele Produkte, so wenig Zeit: Mit unserem kleinen Team können wir nicht all
 
 ## Kernaussage
 
-Wir brauchen selbst neue Werkzeuge. In KI in der Softwarenentwicklung haben wir einen möglichen Hebel gesehen.
+Mit unserem kleinen Team skalieren wir nicht über Einzeltermine. KI-Werkzeuge waren unser Ansatz zur Entlastung.
 
 ## Sprechernotizen
 

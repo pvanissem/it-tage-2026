@@ -12,19 +12,19 @@ sources: [S09, S10, S11, S12, S23]
 
 ### „Wie starte ich?“
 
-Onboarding-Seiten und Onboarding-Helper-Agenten helfen beim Einrichten des Rechners und der Umgebung.
+Onboarding-Seiten und ein Lese-Assistent helfen beim Einrichten von Rechner und Arbeitsumgebung.
 
 ### „Wie gehe ich in die Cloud und was muss ich dafür ändern?“
 
-Cloud-Anleitungen und Coding-Agenten erklären die Schritte. Das Team führt das Deployment selbst aus und lässt den Agenten erforderliche Anpassungen durchführen.
+Cloud-Anleitungen zeigen den Weg; ein Coding-Agent schlägt die nötigen Änderungen direkt im Repository vor. Das Team prüft und deployt selbst.
 
 ### „Wie lernen wir voneinander?“
 
-In Workshops können Teams Beispiele und Erfahrungen aus ihren Cloud-Vorhaben teilen. Wir bauen eine Entwickler Community auf.
+In Workshops können Teams Beispiele und Erfahrungen aus ihren Cloud-Vorhaben teilen. Dazu bauen wir eine Entwickler-Community auf.
 
 ## Kernaussage
 
-Für technische und organisatorische Hürden helfen Agenten, fürs Menschliche sind wir weiterhin da!
+Bei Routine und Code-Änderungen unterstützen Agenten – für Zuständigkeiten, Austausch und Umsetzung braucht es weiter Menschen.
 
 ## Sprechernotizen
 

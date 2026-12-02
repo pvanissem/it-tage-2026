@@ -4,8 +4,8 @@ chapter: Shift Happens
 layout: picture
 minutes: 1
 sources: [D02, S08]
-picture: pictures/agent.png
-picture-alt: Roboter als Schaubild eines KI-Agenten. Das Sprachmodell ist sein Gehirn; Nachrichten, Chatverlauf und Wissensquellen liefern Kontext. Der Ausführungsrahmen steuert die Werkzeuge, eine Sandbox begrenzt ihre Zugriffe.
+picture: pictures/agent_devk.png
+picture-alt: Schaubild eines KI-Agenten im DEVK-Grün-Stil: Das Sprachmodell (LLM) bildet das Gehirn, System-Message, User-Message, AI-Message, Chat Memory und Knowledge/RAG liefern Kontext. Der Ausführungsrahmen (Harness/Control) steuert die Werkzeuge (Tools) innerhalb einer Sandbox mit Security-Grenzen.
 ---
 
 # Was ist ein Agent?

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1696 580">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#008746"/>
+    </marker>
+  </defs>
+
+  <!-- Verbindungslinien des Dreiecks -->
+  <g fill="none" stroke="#008746" stroke-width="4" marker-end="url(#arrow)">
+    <!-- DevRel -> DPE -->
+    <path d="M580 120 L380 340"/>
+    <!-- DPE -> DX -->
+    <path d="M540 455 H1150"/>
+    <!-- DX -> DevRel -->
+    <path d="M1316 340 L1116 120"/>
+  </g>
+
+  <!-- Dreieck-Mitte: Developer Happiness -->
+  <ellipse cx="848" cy="316" rx="220" ry="74" fill="#fff4df" stroke="#c09140" stroke-width="3"/>
+  <text x="848" y="308" fill="#7a5414" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">Developer Happiness</text>
+  <text x="848" y="342" fill="#7a5414" font-family="Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle">effektiver arbeiten · mit mehr Freude</text>
+
+  <!-- Oben: DevRel (hervorgehoben) -->
+  <rect x="578" y="24" width="540" height="148" rx="22" fill="#005437"/>
+  <text x="848" y="72" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">DevRel · Developer Relations</text>
+  <text x="848" y="110" fill="#d9efe0" font-family="Segoe UI, Arial, sans-serif" font-size="22" text-anchor="middle">Brücke zwischen Plattform &amp; Community</text>
+  <text x="848" y="142" fill="#d9efe0" font-family="Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle">Dialog · Beratung · Best Practices · Events</text>
+
+  <!-- Unten links: DPE -->
+  <rect x="64" y="352" width="476" height="196" rx="22" fill="#e8f2e4" stroke="#008746" stroke-width="3"/>
+  <text x="302" y="404" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle">DPE</text>
+  <text x="302" y="438" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Developer Productivity Engineering</text>
+  <text x="302" y="482" fill="#2c5e41" font-family="Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle">Werkzeuge, Abläufe &amp; Automatisierung</text>
+  <text x="302" y="514" fill="#2c5e41" font-family="Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle">optimieren · Engpässe abbauen</text>
+
+  <!-- Unten rechts: DX -->
+  <rect x="1156" y="352" width="476" height="196" rx="22" fill="#f2f7f2" stroke="#a8c5b0" stroke-width="3"/>
+  <text x="1394" y="404" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle">DX</text>
+  <text x="1394" y="438" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Developer Experience</text>
+  <text x="1394" y="482" fill="#2c5e41" font-family="Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle">Gesamterlebnis mit Tools &amp; Plattform:</text>
+  <text x="1394" y="514" fill="#2c5e41" font-family="Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle">klare Doku · intuitive Abläufe</text>
+
+  <!-- Pfeil-Beschriftungen -->
+  <text x="330" y="218" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Feedback &amp; Hürden</text>
+  <text x="330" y="244" fill="#466955" font-family="Segoe UI, Arial, sans-serif" font-size="19" text-anchor="middle">aus den Teams</text>
+
+  <text x="848" y="492" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">weniger Reibung im Alltag</text>
+
+  <text x="1366" y="218" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Orientierung &amp; Austausch</text>
+  <text x="1366" y="244" fill="#466955" font-family="Segoe UI, Arial, sans-serif" font-size="19" text-anchor="middle">stärken die Zufriedenheit</text>
+</svg>

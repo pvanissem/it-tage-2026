@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1696 580">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#008746"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#6b8f78"/>
+    </marker>
+  </defs>
+
+  <!-- Sandbox-Schutzrahmen -->
+  <rect x="420" y="20" width="856" height="540" rx="28" fill="#f6faf5" stroke="#008746" stroke-width="3.5" stroke-dasharray="12 8"/>
+  <rect x="658" y="502" width="380" height="44" rx="22" fill="#fff4df" stroke="#c09140" stroke-width="2.5"/>
+  <text x="848" y="531" fill="#7a5414" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Sandbox · begrenzte Zugriffe</text>
+
+  <!-- Linke Seite: Dialog / Nachrichten -->
+  <g fill="#fff" stroke="#a8c5b0" stroke-width="2.5">
+    <rect x="36" y="74" width="330" height="84" rx="16"/>
+    <rect x="36" y="198" width="330" height="84" rx="16"/>
+    <rect x="36" y="322" width="330" height="84" rx="16" fill="#e8f2e4" stroke="#008746"/>
+  </g>
+  <g fill="#005437" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="201" y="114" font-size="25" font-weight="700">System-Vorgaben</text>
+    <text x="201" y="142" font-size="20" fill="#466955">Rolle &amp; Regeln</text>
+    <text x="201" y="238" font-size="25" font-weight="700">Nutzer-Auftrag</text>
+    <text x="201" y="266" font-size="20" fill="#466955">Frage oder Aufgabe</text>
+    <text x="201" y="362" font-size="25" font-weight="700">Antwort / Vorschlag</text>
+    <text x="201" y="390" font-size="20" fill="#2c5e41">Mensch prüft Ergebnis</text>
+  </g>
+
+  <!-- Rechte Seite: Speicher & Wissen -->
+  <g fill="#fff" stroke="#a8c5b0" stroke-width="2.5">
+    <rect x="1330" y="96" width="330" height="106" rx="16"/>
+    <rect x="1330" y="252" width="330" height="122" rx="16"/>
+  </g>
+  <g fill="#005437" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="1495" y="144" font-size="25" font-weight="700">Chatverlauf</text>
+    <text x="1495" y="176" font-size="20" fill="#466955">bisherige Schritte</text>
+    <text x="1495" y="302" font-size="25" font-weight="700">Projekt &amp; Wissen</text>
+    <text x="1495" y="336" font-size="20" fill="#466955">Code, README, Doku</text>
+  </g>
+
+  <!-- Figur: Ausführungsrahmen (Arme + Torso) -->
+  <!-- Arme zu den Werkzeugen -->
+  <path d="M738 258 L628 320" fill="none" stroke="#005437" stroke-width="18" stroke-linecap="round"/>
+  <path d="M958 258 L1068 320" fill="none" stroke="#005437" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- Torso = Ausführungsrahmen / Kontext -->
+  <rect x="726" y="216" width="244" height="196" rx="28" fill="#e8f2e4" stroke="#005437" stroke-width="4"/>
+  <text x="848" y="254" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Ausführungsrahmen</text>
+  <!-- Kontext-Feld auf der Brust -->
+  <rect x="752" y="274" width="192" height="114" rx="14" fill="#fff" stroke="#a8c5b0" stroke-width="2.5"/>
+  <text x="848" y="314" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Kontext</text>
+  <line x1="778" y1="336" x2="918" y2="336" stroke="#8bc379" stroke-width="5" stroke-linecap="round"/>
+  <line x1="778" y1="356" x2="886" y2="356" stroke="#a8c5b0" stroke-width="5" stroke-linecap="round"/>
+  <line x1="778" y1="374" x2="904" y2="374" stroke="#a8c5b0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Beine / Stand -->
+  <path d="M792 412 V466 M904 412 V466" fill="none" stroke="#005437" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- Kopf = Sprachmodell (LLM) -->
+  <rect x="748" y="58" width="200" height="134" rx="34" fill="#005437"/>
+  <!-- Visor / Augen -->
+  <rect x="776" y="132" width="144" height="36" rx="18" fill="#8bc379"/>
+  <circle cx="812" cy="150" r="7" fill="#005437"/>
+  <circle cx="884" cy="150" r="7" fill="#005437"/>
+  <!-- LLM Label im Kopf -->
+  <text x="848" y="106" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle">LLM</text>
+  <text x="848" y="45" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Sprachmodell (Gehirn)</text>
+
+  <!-- Linkes Werkzeug (Code / Dateien) -->
+  <rect x="462" y="302" width="184" height="122" rx="18" fill="#fff" stroke="#008746" stroke-width="3"/>
+  <text x="554" y="352" fill="#008746" font-family="Consolas, Menlo, monospace" font-size="32" font-weight="700" text-anchor="middle">&lt;/&gt;</text>
+  <text x="554" y="388" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Dateien &amp; Code</text>
+  <text x="554" y="412" fill="#466955" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle">Werkzeug (Tool)</text>
+
+  <!-- Rechtes Werkzeug (Suche / Befehle) -->
+  <rect x="1050" y="302" width="184" height="122" rx="18" fill="#fff" stroke="#008746" stroke-width="3"/>
+  <text x="1142" y="352" fill="#008746" font-family="Consolas, Menlo, monospace" font-size="32" font-weight="700" text-anchor="middle">$_</text>
+  <text x="1142" y="388" fill="#005437" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Suche &amp; CLI</text>
+  <text x="1142" y="412" fill="#466955" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle">Werkzeug (Tool)</text>
+
+  <!-- Verbindungspfeile -->
+  <g fill="none" stroke="#008746" stroke-width="3.5" marker-end="url(#arrow)">
+    <!-- Vorgaben & Auftrag zum Kopf/Kontext -->
+    <path d="M366 116 H744"/>
+    <path d="M366 240 H722"/>
+    <!-- Antwort zurück nach links -->
+    <path d="M722 364 H370" stroke="#6b8f78" marker-end="url(#arrow-muted)"/>
+    <!-- Chatverlauf & Projekt zum Kopf/Kontext -->
+    <path d="M1330 148 H952"/>
+    <path d="M1330 312 H974"/>
+  </g>
+</svg>

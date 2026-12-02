@@ -40,7 +40,8 @@ class DeckStructure(unittest.TestCase):
         resources = [a.get('src') or a.get('href') for tag, a in self.elements if tag in {'script', 'link', 'img'}]
         self.assertEqual(resources, ['deck.css', 'deck.js', 'pictures/it-tage-2026-cover.svg',
                                       'portraits/lofi.png', 'portraits/patrick.jpeg',
-                                     'pictures/agent.png', 'pictures/sandbox-isolation.svg',
+                                      'pictures/devrel-dreieck.svg',
+                                     'pictures/agent_devk.png', 'pictures/sandbox-isolation.svg',
                                      'pictures/kisssdd-de.jpg', 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png',
                                      'portraits/lofi.png', 'portraits/patrick.jpeg'])
         for path in resources:
@@ -241,7 +242,7 @@ class DeckStructure(unittest.TestCase):
                                     'mkdir public', 'cp index.html deck.css deck.js public/',
                                      'mkdir public/portraits', 'cp portraits/patrick.jpeg portraits/lofi.png public/portraits/',
                                      'mkdir public/pictures',
-                                       'cp pictures/it-tage-2026-cover.svg pictures/agent.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/',
+                                       'cp pictures/it-tage-2026-cover.svg pictures/devrel-dreieck.svg pictures/agent_devk.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/',
                                       'cp "pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png" public/pictures/'])
         self.assertIn('    publish: public\n', config)
         self.assertIn('    access: developer\n', config)

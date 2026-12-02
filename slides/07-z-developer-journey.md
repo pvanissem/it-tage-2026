@@ -8,7 +8,7 @@ sources: [S01, S08, S10, S11, S23]
 
 # Vom ersten Setup bis zum Review
 
-Wir wollen einen „Golden Path“ beschreiben, an dem sich Teams beim Cloud-Einstieg orientieren können.
+Entlang dieser vier Schritte haben wir geschaut, wo Teams beim Cloud-Einstieg ins Stocken geraten.
 
 ## Karten
 
@@ -30,7 +30,7 @@ Eine kleine Änderung planen, umsetzen und testen
 
 ## Kernaussage
 
-Der Golden Path soll Teams zeigen, was als Nächstes ansteht und wo sie Hilfe finden.
+Unser Zielbild dahinter: ein wiederholbarer Standardweg, der zeigt, was als Nächstes ansteht und wo es Hilfe gibt.
 
 ## Sprechernotizen
 

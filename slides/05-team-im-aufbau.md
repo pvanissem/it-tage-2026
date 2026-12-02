@@ -18,7 +18,7 @@ Erste Gespräche und Einstiegshilfen.
 ### Ab Juli
 > number: 2
 
-Cloud-Hürden erfassen und devkcode entwickeln.
+Cloud-Hürden erfassen und erste KI-Werkzeuge erproben.
 
 ### Ab Oktober
 > number: 3
@@ -38,6 +38,4 @@ Mit dem kleinen Team haben wir auf Anleitungen und Beispiele gesetzt, die mehrer
 
 Sprecher: Patrick
 
-Vom kleinen Start zum vierköpfigen Kernteam erzählen. Die Zahlen zeigen Teamgröße, nicht Vollzeitstellen. Deshalb haben wir auf Anleitungen und Beispiele gesetzt, die mehreren Teams helfen. Beim Kickoff am 19.11. haben wir die Aufgaben geschärft; die Ergebnisse waren noch in Abstimmung.
-
-Übergabe an Lofi: „Lofi, was heißt unser Auftrag konkret für ein Produktteam, das in die Cloud will?“
+Vom kleinen Start zum vierköpfigen Kernteam erzählen. Die Zahlen zeigen Teamgröße, nicht Vollzeitstellen. Deshalb haben wir auf Anleitungen und Beispiele gesetzt, die mehreren Teams helfen. Beim Kickoff am 19.11. haben wir die Aufgaben geschärft; die Ergebnisse waren noch in Abstimmung. Danach zeigen, was unser Auftrag konkret für ein Produktteam bedeutet.

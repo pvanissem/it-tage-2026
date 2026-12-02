@@ -28,8 +28,6 @@ Für Umsetzung und Betrieb bleibt das Produktteam verantwortlich.
 
 ## Sprechernotizen
 
-Sprecher: Lofi
+Sprecher: Patrick
 
-Den Unterschied betonen: DevRel berät, vermittelt und arbeitet bei Bedarf praktisch mit. Das Produktteam bleibt für Umsetzung und Betrieb verantwortlich. Wir erklären bestehende Vorgaben und empfehlen Werkzeuge, schreiben sie aber nicht vor.
-
-Übergabe an Patrick: „Patrick, wie habt ihr herausgefunden, an welchen Stellen die Teams Unterstützung brauchen?“
+Den Unterschied betonen: DevRel berät, vermittelt und arbeitet bei Bedarf praktisch mit. Das Produktteam bleibt für Umsetzung und Betrieb verantwortlich. Wir erklären bestehende Vorgaben und empfehlen Werkzeuge, schreiben sie aber nicht vor. Danach zeigen, wie wir statt auf Vermutungen auf echte Teamgespräche gesetzt haben.
