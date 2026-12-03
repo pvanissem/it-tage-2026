@@ -20,7 +20,7 @@ sources: [U02, S03]
     "App. Lifecycle Management",
     "Cloud VM",
     "AWS Platform",
-    "Developer Relationship",
+    "Developer Relations",
     "API Platform",
     "Cloud Network",
     "Cloud Monitoring",
@@ -28,7 +28,7 @@ sources: [U02, S03]
     "DB Reliability (DBRE)",
     "DevOps Working Space"
   ],
-  "highlight": "Developer Relationship"
+  "highlight": "Developer Relations"
 }
 ```
 
