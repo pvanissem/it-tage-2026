@@ -14,6 +14,41 @@
 .cover-speakers{margin:0 0 12px;font-size:47px;line-height:1.12}
 .cover-copy h1{font-family:inherit;font-weight:400;font-size:72px;line-height:1.06;letter-spacing:normal;color:inherit}
 .cover-copy .lead{color:inherit;font-size:34px;line-height:1.2;margin:8px 0 0}
+/* Christmas edition of the cover: decorative only (aria-hidden), switched off for reduced motion. */
+.hero{background:radial-gradient(ellipse 900px 620px at 28% 62%,#2a6cb0 0,#1b5998 60%,#123f70 100%)}
+.hero .cover-art{z-index:2}.hero .cover-copy{z-index:4;left:96px;bottom:92px;text-shadow:0 2px 14px #0b2c4d}
+.xmas{position:absolute;inset:0;overflow:hidden;pointer-events:none}.xm-defs{position:absolute;width:0;height:0;overflow:hidden}
+.xm-dom{position:absolute;left:150px;bottom:40px;width:690px;height:auto;color:#cfe4f7;opacity:.16;filter:blur(.6px);z-index:1}
+.xm-snow{position:absolute;left:-480px;right:-480px;top:-900px;height:1800px;z-index:3;will-change:transform}
+.xm-snow-far{opacity:.55;background-size:180px 180px;background-image:radial-gradient(circle 1.6px at 20px 30px,#fff 98%,#fff0),radial-gradient(circle 1.4px at 110px 80px,#fff 98%,#fff0),radial-gradient(circle 1.8px at 60px 150px,#fff 98%,#fff0),radial-gradient(circle 1.3px at 160px 120px,#fff 98%,#fff0);animation:xm-fall-far 26s linear infinite}
+.xm-snow-mid{opacity:.75;background-size:300px 300px;background-image:radial-gradient(circle 2.6px at 40px 60px,#fff 98%,#fff0),radial-gradient(circle 2.2px at 200px 30px,#fff 98%,#fff0),radial-gradient(circle 2.8px at 130px 210px,#fff 98%,#fff0),radial-gradient(circle 2.3px at 260px 170px,#fff 98%,#fff0);animation:xm-fall-mid 17s linear infinite}
+.xm-snow-near{opacity:.9;background-size:450px 450px;background-image:radial-gradient(circle 4px at 80px 100px,#fff 96%,#fff0),radial-gradient(circle 3.4px at 330px 260px,#fff 96%,#fff0),radial-gradient(circle 4.4px at 210px 400px,#fff 96%,#fff0);filter:blur(.4px);animation:xm-fall-near 11s linear infinite}
+@keyframes xm-fall-far{to{transform:translate3d(180px,900px,0)}}
+@keyframes xm-fall-mid{to{transform:translate3d(-300px,900px,0)}}
+@keyframes xm-fall-near{to{transform:translate3d(450px,900px,0)}}
+.xm-band{position:absolute;left:0;width:3200px;z-index:5}.xm-band svg{display:block}
+.xm-band-top{top:2px;animation:xm-run-right 40s linear infinite}
+.xm-band-bottom{bottom:0;animation:xm-run-left 34s linear infinite}
+@keyframes xm-run-right{from{transform:translateX(-1600px)}to{transform:translateX(0)}}
+@keyframes xm-run-left{from{transform:translateX(0)}to{transform:translateX(-1600px)}}
+.xm-gallop{animation:xm-gallop .7s ease-in-out infinite alternate}.xm-gallop:nth-child(4n){animation-delay:-.35s}
+@keyframes xm-gallop{from{transform:translateY(2px)}to{transform:translateY(-4px)}}
+.xm-side{position:absolute;top:70px;width:52px;height:790px;z-index:5}.xm-side-left{left:4px}.xm-side-right{right:4px}.xm-side svg{display:block}
+.xm-side-left svg{animation:xm-sway 5s ease-in-out infinite alternate;transform-origin:50% 100%}.xm-side-right svg{animation:xm-sway 5s ease-in-out -2.5s infinite alternate;transform-origin:50% 100%}
+@keyframes xm-sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.xm-drift{position:absolute;left:-20px;right:-20px;bottom:-30px;height:78px;z-index:4;background:radial-gradient(ellipse 160px 44px at 15% 100%,#fff 98%,#fff0),radial-gradient(ellipse 220px 52px at 52% 100%,#f1f7fd 98%,#fff0),radial-gradient(ellipse 180px 46px at 86% 100%,#fff 98%,#fff0),linear-gradient(#fff0 55%,#e8f1fa 56%)}
+.xl{animation:xm-twinkle 1.8s ease-in-out infinite alternate}.xl-b{animation-delay:-.6s}.xl-c{animation-delay:-1.2s}
+.xm-star{animation:xm-twinkle 2.6s ease-in-out infinite alternate}
+@keyframes xm-twinkle{from{opacity:1}to{opacity:.25}}
+.xm-santa{position:absolute;left:0;top:96px;z-index:5;transform:translateX(-620px);animation:xm-fly 20s linear -3s infinite}
+.xm-santa svg{display:block;filter:drop-shadow(0 6px 10px #0b2c4d80)}
+.xm-santa-bob{animation:xm-bob 3.2s ease-in-out infinite alternate}
+@keyframes xm-fly{0%{transform:translateX(-620px) rotate(-3deg)}70%{transform:translateX(1700px) rotate(2deg)}100%{transform:translateX(1700px) rotate(2deg)}}
+@keyframes xm-bob{from{transform:translateY(-14px)}to{transform:translateY(26px)}}
+.xm-wave{transform-box:fill-box;transform-origin:100% 100%;animation:xm-wave .5s ease-in-out infinite alternate}
+@keyframes xm-wave{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+.xm-trail{animation:xm-trail .8s linear infinite}@keyframes xm-trail{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){.xmas,.xmas *{animation:none!important}.xm-santa{transform:translateX(240px)}}
 .closing .slide-brand,.closing .slide-footer{border-color:#ffffff30;color:#d5e5dc}.closing .slide-brand span{color:#d5e5dc}.closing .eyebrow{color:var(--light)}.closing .card{padding:0;background:none}.closing .card h2{color:#fff;font-size:25px;margin-bottom:12px}
 .statement{background:var(--pale)}.statement .slide-content{padding-top:76px}.statement h1{font-size:83px;line-height:1.13;max-width:1320px}.statement .lead{font-size:32px;margin-top:40px;max-width:1080px}.statement .takeaway{margin-top:58px;max-width:1260px}.statement::after{content:"";position:absolute;width:430px;height:430px;background:#8bc37928;border-radius:50%;right:-200px;bottom:-170px}
 .split .items{grid-template-columns:1fr 1fr;gap:32px}.split .card{padding:35px 38px;min-height:260px}.split .card p{font-size:29px;line-height:1.6}.timeline .card{border-top:5px solid var(--green);background:#f5f8f5;padding-top:25px}.timeline .number{font-size:100px;margin-bottom:16px}.timeline .card:nth-child(3){background:var(--dark)}.timeline .card:nth-child(3) h2,.timeline .card:nth-child(3) p{color:white}.timeline .card:nth-child(3) .number{color:var(--light)}

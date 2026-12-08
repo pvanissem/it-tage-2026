@@ -33,6 +33,83 @@ def render_platform(diagram):
     </div>'''
 
 
+def _xmas_tree(x, y, scale=1):
+    return f'<use href="#xm-tree" transform="translate({x} {y}) scale({scale})"/>'
+
+
+def _xmas_deer(x, y, mirrored=False):
+    flip = ' scale(-1 1)' if mirrored else ''
+    return f'<g class="xm-gallop"><use href="#xm-deer" transform="translate({x} {y}){flip}"/></g>'
+
+
+def render_xmas_frame():
+    """Decorative, motion-only frame for the title slide: Cologne Cathedral, snowfall, trees and reindeer."""
+    lights = ('<circle class="xl xl-a" cx="22" cy="24" r="2.4" fill="#fdc75f"/><circle class="xl xl-b" cx="37" cy="30" r="2.4" fill="#ff6b5e"/>'
+              '<circle class="xl xl-c" cx="17" cy="42" r="2.4" fill="#fff"/><circle class="xl xl-a" cx="42" cy="46" r="2.4" fill="#4ebaaf"/>'
+              '<circle class="xl xl-b" cx="28" cy="40" r="2.4" fill="#fdc75f"/><circle class="xl xl-c" cx="12" cy="57" r="2.4" fill="#ff6b5e"/>'
+              '<circle class="xl xl-a" cx="30" cy="56" r="2.4" fill="#fff"/><circle class="xl xl-b" cx="48" cy="58" r="2.4" fill="#fdc75f"/>')
+    defs = f'''<svg class="xm-defs" width="0" height="0" focusable="false"><defs>
+      <symbol id="xm-tree" viewBox="0 0 60 72" width="60" height="72" overflow="visible"><rect x="26" y="61" width="8" height="10" fill="#6b4226"/>
+        <path d="M30 6 13 28h8L7 46h10L2 63h56L43 46h10L39 28h8z" fill="#00a656" stroke="#005437" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M30 6 22 16c3 2 6-1 8 1 2-2 5 1 8-1zM13 28c4 2 8-1 11 1 3-2 8 1 12-1 4 2 8-1 11 1M7 46c5 2 9-1 13 1 4-2 8 1 12-1 4 2 9-1 13 1 3-1 5 0 8-1M2 63c6 2 11-1 16 1 5-2 10 1 15-1 6 2 11-1 16 1 3-1 6 0 9-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+        {lights}<path class="xm-star" d="m30-3 2.6 5.4 5.9.8-4.3 4.1 1 5.9L30 10.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#fdc75f"/></symbol>
+      <symbol id="xm-deer" viewBox="0 0 90 60" width="90" height="60" overflow="visible">
+        <g fill="none" stroke="#7a4b24" stroke-width="2.4" stroke-linecap="round"><path d="M63 11 60 1M61 5l-5-4M61 7l-6 1M65 10l4-9M67 4l5-2M66 7l6 1"/></g>
+        <g fill="none" stroke="#b07a45" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="m54 40 8 9 7 2M49 42l4 10 5 5M23 40l-10 7-8 1M27 42l-4 10-5 4M17 30l-7-4"/></g>
+        <ellipse cx="37" cy="34" rx="22" ry="10" fill="#c48a52"/><ellipse cx="38" cy="39" rx="14" ry="3.5" fill="#f1dcb8"/>
+        <path d="m50 29 9-15 9 3-7 20z" fill="#c48a52"/><ellipse cx="69" cy="17" rx="9" ry="5.5" fill="#c48a52" transform="rotate(12 69 17)"/>
+        <path d="m60 13-5-6 8 3z" fill="#a36d3c"/><circle cx="66" cy="15" r="1.3" fill="#273b32"/>
+        <circle class="xm-nose" cx="77.5" cy="19" r="3" fill="#e8473f"/><path d="M51 31c3 3 7 4 10 2" fill="none" stroke="#e8473f" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="34.5" r="1.8" fill="#fdc75f"/></symbol>
+    </defs></svg>'''
+    # Cologne Cathedral: twin west towers with openwork spires, nave, crossing turret and choir buttresses.
+    def tower(x):
+        return (f'<rect x="{x}" y="330" width="92" height="390"/><rect x="{x + 9}" y="255" width="74" height="80"/>'
+                f'<path d="M{x + 14} 258 {x + 46} 18l32 240z"/><path d="M{x + 46} 18v-16M{x + 40} 8h12" stroke="currentColor" stroke-width="3"/>'
+                f'<path d="M{x - 3} 334 {x + 6} 262l9 72zM{x + 77} 334l9-72 9 72zM{x + 7} 258l6-58 6 58zM{x + 73} 258l6-58 6 58z"/>'
+                + ''.join(f'<path d="M{x + 46 - 32 * (y - 18) / 240:.1f} {y}l-7-3 4-7zM{x + 46 + 32 * (y - 18) / 240:.1f} {y}l7-3-4-7z"/>' for y in range(70, 250, 30))
+                + f'<g fill="#1b5998"><path d="M{x + 18} 470v-60q12-22 24 0v60zM{x + 50} 470v-60q12-22 24 0v60zM{x + 30} 610v-80q16-26 32 0v80zM{x + 25} 320v-40q8-14 16 0v40zM{x + 51} 320v-40q8-14 16 0v40z"/>'
+                + ''.join(f'<path d="M{x + 46} {y}l-5 -18 5 -8 5 8z"/>' for y in (240, 190, 145, 100))
+                + '</g>')
+    nave_spikes = ''.join(f'<path d="M{x} 470l6-46 6 46z"/>' for x in range(400, 640, 32))
+    dom = f'''<svg class="xm-dom" viewBox="0 0 700 720" focusable="false"><g fill="currentColor">
+      {tower(100)}{tower(282)}<path d="M192 720V400l45-70 45 70v320z"/><path d="M192 400h90" stroke="currentColor" stroke-width="2"/>
+      <rect x="374" y="470" width="300" height="250"/><path d="M374 470l12-48h276l12 48z"/>{nave_spikes}
+      <path d="M512 425 524 300l12 125z"/><path d="M524 300v-14" stroke="currentColor" stroke-width="3"/>
+      <g fill="#1b5998"><circle cx="237" cy="470" r="24"/><path d="M220 720v-120q17-36 34 0v120z"/>{''.join(f'<path d="M{x} 640v-90q10-22 20 0v90z"/>' for x in range(394, 660, 46))}</g>
+    </g></svg>'''
+    # Santa in his sleigh, pulled by three reindeer, flying across the sky and waving.
+    team = ''.join(_xmas_deer(x, y) for x, y in ((250, 22), (345, 10), (440, 0)))
+    santa = f'''<svg viewBox="0 -10 540 110" width="540" height="110" focusable="false">
+      <path class="xm-trail" d="M0 70q30-18 60-6t60-4" fill="none" stroke="#fdc75f" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <path d="M150 52 270 50M150 52l100-14 100-8 92-10" fill="none" stroke="#7a4b24" stroke-width="1.6"/>
+      <g class="xm-sleigh">
+        <path d="M18 90h108q16 0 18-14" fill="none" stroke="#fdc75f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M44 90v-12M100 90v-12" stroke="#fdc75f" stroke-width="3"/>
+        <ellipse cx="48" cy="40" rx="20" ry="18" fill="#8a5a2b"/><rect x="34" y="20" width="16" height="14" fill="#4ebaaf"/><path d="M42 20v14M34 27h16" stroke="#fdc75f" stroke-width="2.5"/>
+        <rect x="52" y="16" width="14" height="16" fill="#fdc75f" transform="rotate(10 59 24)"/>
+        <ellipse cx="96" cy="44" rx="17" ry="18" fill="#d62828"/><path d="M80 52h32" stroke="#fff" stroke-width="5"/><path d="M80 52h32" stroke="#273b32" stroke-width="2"/>
+        <circle cx="100" cy="22" r="10" fill="#f3c9a5"/>
+        <path d="M89 24q2 18 12 20 10-2 11-20-6 5-11 4-6 1-12-4z" fill="#fff"/><circle cx="105" cy="21" r="1.3" fill="#273b32"/><circle cx="109" cy="25" r="2" fill="#e9967a"/>
+        <path d="M89 17q6-16 22-10l6 12q-14-6-28-2z" fill="#d62828"/><path d="M88 18q12-6 26-1" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="118" cy="20" r="4" fill="#fff"/>
+        <g class="xm-wave"><path d="M86 38q-10-8-12-22" fill="none" stroke="#d62828" stroke-width="7" stroke-linecap="round"/><circle cx="74" cy="14" r="4.5" fill="#273b32"/></g>
+        <path d="M108 46q12 2 40 6" fill="none" stroke="#d62828" stroke-width="6" stroke-linecap="round"/><circle cx="148" cy="52" r="4" fill="#273b32"/>
+        <path d="M10 58q-4 20 16 28h96q24 0 28-34l10-4-4-6-18 6q-6 26-24 28H40q-14-2-14-18z" fill="#c8102e" stroke="#8c0a1f" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 60q0 14 14 16h60" fill="none" stroke="#fdc75f" stroke-width="2.5" stroke-linecap="round"/>
+      </g>{team}</svg>'''
+    top = ''.join(_xmas_tree(t * 200 + 20, 4, .78) + _xmas_deer(t * 200 + 95, 6) for t in range(16))
+    bottom = ''.join(_xmas_tree(t * 200 + 120, 8, .8) + _xmas_deer(t * 200 + 100, 12, mirrored=True) for t in range(16))
+    side = ''.join(_xmas_tree(4, 18 + n * 98, .7) for n in range(8))
+    return f'''<div class="xmas" aria-hidden="true">{defs}{dom}
+      <div class="xm-santa"><div class="xm-santa-bob">{santa}</div></div>
+      <div class="xm-snow xm-snow-far"></div><div class="xm-snow xm-snow-mid"></div><div class="xm-snow xm-snow-near"></div>
+      <div class="xm-band xm-band-top"><svg viewBox="0 0 3200 66" width="3200" height="66" focusable="false">{top}</svg></div>
+      <div class="xm-side xm-side-left"><svg viewBox="0 0 52 790" width="52" height="790" focusable="false">{side}</svg></div>
+      <div class="xm-side xm-side-right"><svg viewBox="0 0 52 790" width="52" height="790" focusable="false">{side}</svg></div>
+      <div class="xm-drift"></div>
+      <div class="xm-band xm-band-bottom"><svg viewBox="0 0 3200 76" width="3200" height="76" focusable="false">{bottom}</svg></div>
+    </div>'''
+
+
 def render_note_text(text):
     paragraphs = []
     for paragraph in re.split(r'\n[ \t]*\n+', text):
@@ -57,6 +134,7 @@ def render_slide(slide, index, total, speakers):
     if layout == 'hero':
         names = ' und '.join(item['title'] for item in slide.get('items', [])) or speakers
         return f'''{start}
+      {render_xmas_frame()}
       <img class="cover-art" src="pictures/it-tage-2026-cover.svg" alt="IT-Tage 2026">
       <div class="cover-copy"><p class="cover-speakers">{esc(names)}</p><h1 id="title-{index}">{lines(slide['title'])}</h1>{lead}</div>
       {notes}
