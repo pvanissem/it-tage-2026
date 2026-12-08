@@ -20,6 +20,7 @@ Vereinfachte Sicherheitsgrenzen; auch lokale LLM-Provider sind möglich. Pfeile 
 
 Sprecher: Patrick
 
-In der Grafik zuerst die Sandbox auf dem Notebook zeigen: freigegebene Projektpfade statt Zugriff auf den ganzen Rechner. Dann den Proxy erklären: Er vermittelt Zugriffe auf freigegebene Ziele und trennt Anmeldedaten vom Agentenprozess. Die Pfeile zeigen mögliche Wege, keine Freigaben eines konkreten Profils. Den Browserpfad nur bei Bedarf erläutern.
+- freigegebene Projektpfade statt Zugriff auf den ganzen Rechner. 
+- Dann den Proxy erklären: Er vermittelt Zugriffe auf freigegebene Domains und trennt Anmeldedaten vom Agentenprozess. 
 
 Übergabe an Lofi: „Die Sandbox begrenzt, was der Agent darf. Lofi, wie lernen Teams, ihn im Alltag sinnvoll einzusetzen?“

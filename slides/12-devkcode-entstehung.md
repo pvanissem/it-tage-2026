@@ -30,4 +30,5 @@ Wir haben uns für nono.sh entschieden: Der Kernel setzt die Grenzen durch – o
 
 Sprecher: Patrick
 
-Mit der Frage einsteigen: Welche Rechte braucht ein Coding-Agent auf dem Entwicklerrechner wirklich? Dann die drei Kandidaten zeilenweise vergleichen. Docker Sandboxes isolieren am stärksten, kosten aber eine VM pro Agent. OpenShell ist eher für den Betrieb auf Plattform- oder Cluster-Ebene gedacht. nono nutzt die Sandbox-Mechanismen des Betriebssystems direkt, startet mit einem Befehl und bringt fertige Profile für OpenCode mit. Die Angaben zu Docker und NVIDIA sind Herstellerangaben, keine eigene Sicherheitsbewertung. Dann anhand der Grafik zeigen, wo die Grenzen der Sandbox tatsächlich greifen.
+- Welche Rechte braucht ein Coding-Agent auf dem Entwicklerrechner wirklich? 
+- Docker Sandboxes isolieren am stärksten, kosten aber eine VM pro Agent + mögliche Unterlizenzierung. OpenShell ist eher für den Betrieb auf Plattform- oder Cluster-Ebene gedacht. nono nutzt die Sandbox-Mechanismen des Betriebssystems direkt, startet mit einem Befehl und bringt fertige Profile für OpenCode mit. 

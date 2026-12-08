@@ -2,12 +2,14 @@
 id: was-wir-gehoert-haben
 chapter: Cloud & Needs
 layout: cards
-minutes: 1
-sources: [S04, S07]
+minutes: 2
+sources: [S04, S05, S06, S07, S23]
 ---
 
 # Wo Produktteams beim Cloud-Einstieg
 hängen bleiben
+
+Statt Schulungen zu raten, haben wir uns den Arbeitsalltag der Teams angeschaut.
 
 ## Karten
 
@@ -31,4 +33,9 @@ Je nach Hürde braucht es eine Anleitung, einen Zugang oder eine Entscheidung ü
 
 Sprecher: Patrick
 
-Die drei wiederkehrenden Themen aus den Teamgesprächen zusammenfassen. Ein Beispiel reicht: Eine Schulung hilft wenig, wenn die Teilnehmer die Testumgebung nicht erreichen. Die Gespräche waren keine repräsentative Umfrage. Zur nächsten Folie: Parallel zu diesen Cloud-Hürden kam der KI-Schub.
+- Welche Schulungen brauchen die Teams? 
+- Erstmal Bestandsaufnahme: Wir haben den ganzen Arbeitsablauf betrachtet – vom lokalen Rechner bis in Produktion – und wiederkehrende Hürden gebündelt. 
+- Viele noch auf VDI unterwegs: Eine Schulung hilft wenig, wenn die Teilnehmer ihren Entwicklungsrechner nicht nutzen können. 
+- Nicht jede Hürde ist ein Wissensproblem – oft fehlen Zugang, Vorlage oder klare Zuständigkeit. 
+
+Überleitung: Dann wollten wir mit den Teams ins Doing gehen.

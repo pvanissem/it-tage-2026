@@ -170,7 +170,7 @@ class DeckStructure(unittest.TestCase):
         self.assertEqual([slides[f'toe-{k}']['chapter'] for k in ('technology', 'organization', 'environment')],
                          ['Ausblick · Technology', 'Ausblick · Organization', 'Ausblick · Environment'])
         self.assertEqual(slides['toe-technology']['picture'], 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png')
-        for slide_id in ('team-im-aufbau', 'unser-auftrag', 'sdd', 'toe-organization'):
+        for slide_id in ('team-im-aufbau', 'developer-journey', 'sdd', 'toe-organization'):
             self.assertIn('S24', slides[slide_id]['sources'])
         self.assertNotIn('478449336', self.markup)
         self.assertNotRegex(self.markup, r'\bDMS\b')
@@ -233,7 +233,7 @@ class DeckStructure(unittest.TestCase):
         intro = ids.index('was-ist-devrel')
         self.assertEqual(ids[intro - 2:intro + 4],
                          ['gesamtkontext', 'die-eigentliche-frage', 'was-ist-devrel',
-                          'plattform-kontext', 'team-im-aufbau', 'unser-auftrag'])
+                          'plattform-kontext', 'team-im-aufbau', 'was-wir-gehoert-haben'])
         self.assertEqual(slides[intro]['chapter'], 'Auftakt')
         self.assertEqual(slides[intro]['minutes'], 1)
         self.assertIn('S25', slides[intro]['sources'])
@@ -243,7 +243,7 @@ class DeckStructure(unittest.TestCase):
         ids = [slide['id'] for slide in DATA['slides']]
         position = ids.index('roter-alarm')
         self.assertEqual(ids[position - 1:position + 4],
-                         ['was-wir-gehoert-haben', 'roter-alarm', 'agent-ueberblick',
+                         ['developer-journey', 'roter-alarm', 'agent-ueberblick',
                           'ki-als-turbo', 'von-needs-zu-hilfen'])
         alarm = next(a for tag, a in self.elements if tag == 'section' and a['id'] == 'roter-alarm')
         self.assertIn('alarm', alarm['class'].split())
@@ -254,7 +254,7 @@ class DeckStructure(unittest.TestCase):
         ids = [slide['id'] for slide in slides]
         position = ids.index('developer-journey')
         self.assertEqual(ids[position - 1:position + 2],
-                         ['needs-statt-annahmen', 'developer-journey', 'was-wir-gehoert-haben'])
+                         ['was-wir-gehoert-haben', 'developer-journey', 'roter-alarm'])
         self.assertEqual(slides[position]['chapter'], 'Cloud & Needs')
 
     def test_agent_intro_renders_a_picture_with_alt_text(self):

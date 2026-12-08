@@ -44,4 +44,4 @@ Sprecher: Patrick
 
 Nur etwa 20 Sekunden: die Route zeigen, nicht jede Etappe erklären. Wir starten bei unserer Ausgangslage und dem Bedarf der Produktteams, dann kam mit der KI der eigentliche Shift. Daraus folgten die sichere Nutzung von OpenCode in der Sandbox und unser Enablement mit KissSDD. Zum Schluss ein Ausblick und Zeit für Fragen.
 
-Übergabe an Lofi: „Lofi, ihr wart mit den Verkaufsanwendungen schon in der Cloud. Wo standen die anderen Teams?“
+Übergabe an Lofi: „Lofi, ihr wart mit dem Vertrieb die ersten in der Cloud. Du bist der Grund, warum ich im Namen des DevRel Teams reden darf? Wie kam es denn dazu?“

@@ -18,6 +18,7 @@ Die KI unterstützt bei Plan, Code und Tests. Das Team prüft und gibt frei – 
 
 Sprecher: Lofi
 
-Am Formular-Beispiel entlanggehen: Funktional klären, welche Titel gültig sind; technisch, wo die Validierung hingehört. Auf die zwei Prüfpunkte zeigen: Das Team gibt zuerst den Plan frei und prüft nach Implementierung und Tests das Ergebnis gegen die Kriterien. KissSDD ist eine mögliche Arbeitsweise, kein verbindlicher DEVK-Prozess. Keine gemessenen Geschwindigkeits- oder Qualitätsgewinne ableiten.
+- SDD Frameworks: Github SpecKit, OpenSpec, BMAD, GetShitDone
+- Teams setzen das bei uns heute schon ein und dokumentieren ihre Erfahrungen + Geschwindigkeitsgewinn
 
 Übergabe an Patrick: „Damit haben wir eine mögliche Arbeitsweise. Patrick, was nehmen wir von unserer Reise mit?“
