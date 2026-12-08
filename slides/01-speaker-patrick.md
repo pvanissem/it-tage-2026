@@ -27,4 +27,4 @@ Sprecher: Patrick
 
 Den eigenen Weg kurz beschreiben: von der Java-Entwicklung in den Produktteams ins DevRel-Plattformteam. Heute begleite ich Teams beim Cloud-Einstieg und beim Einsatz von KI in der Entwicklung.
 
-Übergabe an Lofi: „Lofi, ihr wart mit den Verkaufsanwendungen schon in der Cloud. Wo standen die anderen Teams?“
+Weiter zur Reiseroute: kurz zeigen, wohin uns der Vortrag führt.

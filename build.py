@@ -3,6 +3,7 @@ import html
 import re
 from pathlib import Path
 
+from qr import qr_svg
 from slide_source import load_deck
 
 ROOT = Path(__file__).resolve().parent
@@ -148,7 +149,14 @@ def render_slide(slide, index, total, speakers):
         if 'url' in item:
             target = '' if item['url'].startswith('mailto:') else ' target="_blank" rel="noopener noreferrer"'
             text = f'<p><a href="{esc(item["url"])}"{target}>{esc(item["text"])}</a></p>'
-        cards.append(f'<div class="card card-{n + 1}">{portrait}{number}{heading}{text}</div>')
+        linkedin = ''
+        if 'linkedin' in item:
+            handle = item['linkedin'].rstrip('/').rsplit('/', 1)[1]
+            code = qr_svg(item['linkedin'], 'card-qr', f'QR-Code zum LinkedIn-Profil von {esc(item["title"])}')
+            portrait = f'<div class="card-visuals">{portrait}{code}</div>' if portrait else code
+            linkedin = (f'<p class="card-linkedin"><span>LinkedIn</span>'
+                        f'<a href="{esc(item["linkedin"])}" target="_blank" rel="noopener noreferrer">in/{esc(handle)}</a></p>')
+        cards.append(f'<div class="card card-{n + 1}">{portrait}{number}{heading}{text}{linkedin}</div>')
     items = render_platform(slide['diagram']) if layout == 'platform' else (f'<div class="items">{"".join(cards)}</div>' if cards else '')
     code = f'<pre class="terminal"><code>{esc(slide["code"])}</code></pre>' if slide.get('code') else ''
     takeaway = f'<p class="takeaway">{lines(slide["takeaway"])}</p>' if slide.get('takeaway') else ''

@@ -105,6 +105,7 @@ werden nicht behauptet.
 - `deck.js`: Navigation, Übersicht, Notizen, Touch, Vollbild und Synchronisierung der Sprecheransicht.
 - `slide_source.py`: liest und validiert das Folienformat.
 - `build.py`: generiert das fertige `index.html`, nur Python-Standardbibliothek.
+- `qr.py`: kleiner QR-Code-Encoder (Byte-Modus, Level M) für die LinkedIn-Codes auf der Abschlussfolie, ebenfalls nur Standardbibliothek.
 
 ```bash
 python3 -B build.py
@@ -183,6 +184,8 @@ Anzeigetext des Links
 `number` und `url` sind optional und stehen direkt unter dem Kartentitel;
 Links müssen absolute HTTP(S)-URLs oder einfache `mailto:`-Links sein. In `closing`
 kann eine Karte mit `> portrait: portraits/name.png` ein lokales Porträt zeigen.
+Mit `> linkedin: https://www.linkedin.com/in/profil/` zeigt eine `closing`-Karte
+zusätzlich den Profil-Link und einen beim Build erzeugten QR-Code.
 Verfügbare Layouts:
 `hero`, `statement`, `cards`, `timeline`, `split`, `journey`, `pairs`,
 `platform`, `architecture`, `demo`, `terminal`, `evidence`, `closing`, `speaker`, `alarm`, `picture`.

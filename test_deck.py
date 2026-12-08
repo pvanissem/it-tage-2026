@@ -166,7 +166,7 @@ class DeckStructure(unittest.TestCase):
         outlook = slides['naechster-schritt']
         self.assertEqual([item['title'] for item in outlook['items']], ['Technologie', 'Organisation', 'Umfeld'])
         main_ids = [s['id'] for s in DATA['slides'] if not s.get('backup')]
-        self.assertEqual(main_ids[-5:], ['kisssdd-prozess', 'naechster-schritt', 'ide-ausblick', 'fragen', 'vielen-dank'])
+        self.assertEqual(main_ids[-4:], ['kisssdd-prozess', 'naechster-schritt', 'ide-ausblick', 'vielen-dank'])
         self.assertEqual(slides['ide-ausblick']['chapter'], 'Ausblick')
         self.assertEqual(slides['ide-ausblick']['picture'], 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png')
         for slide_id in ('team-im-aufbau', 'unser-auftrag', 'opencode-devkcode', 'sdd', 'naechster-schritt'):
@@ -179,12 +179,31 @@ class DeckStructure(unittest.TestCase):
         self.assertFalse(any(s.get('backup') for s in DATA['slides']))
         slide = DATA['slides'][-1]
         self.assertEqual(slide['id'], 'vielen-dank')
-        self.assertEqual(slide['title'], 'Vielen Dank für eure Aufmerksamkeit')
+        self.assertEqual(slide['title'], 'Vielen Dank! Jetzt seid ihr dran.')
+        self.assertEqual(slide['minutes'], 6)  # merged Q&A (5) + thank-you (1)
         self.assertEqual([(i['portrait'], i['url']) for i in slide['items']],
                          [('portraits/lofi.png', 'mailto:blasiuslofi.dewanto@devk.de'),
                           ('portraits/patrick.jpeg', 'mailto:patrick.vanissem@devk.de')])
         contact_links = [a['href'] for tag, a in self.elements if tag == 'a' and a['href'].startswith('mailto:')]
         self.assertEqual(contact_links, [i['url'] for i in slide['items']])
+        profiles = ['https://www.linkedin.com/in/dr-lofi-dewanto/', 'https://www.linkedin.com/in/patrick-van-issem-86925925b/']
+        self.assertEqual([i['linkedin'] for i in slide['items']], profiles)
+        self.assertEqual([a['href'] for tag, a in self.elements if tag == 'a' and 'linkedin.com' in a['href']], profiles)
+        self.assertEqual(self.markup.count('class="card-qr"'), 2)
+
+    def test_qr_encoder_produces_valid_symbol_structure(self):
+        from qr import qr_matrix, qr_svg
+        m = qr_matrix('https://www.linkedin.com/in/patrick-van-issem-86925925b/')
+        self.assertEqual(len(m), 33)  # 56 bytes at level M -> version 4
+        finder = [[max(abs(x - 3), abs(y - 3)) != 2 for x in range(7)] for y in range(7)]
+        n = len(m)
+        for oy, ox in ((0, 0), (0, n - 7), (n - 7, 0)):
+            self.assertEqual([row[ox:ox + 7] for row in m[oy:oy + 7]], finder)
+        self.assertEqual([m[6][x] for x in range(8, n - 8)], [x % 2 == 0 for x in range(8, n - 8)])
+        self.assertTrue(m[n - 8][8])  # dark module
+        self.assertIn('viewBox="0 0 41 41"', qr_svg('https://www.linkedin.com/in/patrick-van-issem-86925925b/'))
+        with self.assertRaises(ValueError):
+            qr_matrix('x' * 300)
 
     def test_devrel_intro_precedes_the_devk_specific_context(self):
         slides = DATA['slides']

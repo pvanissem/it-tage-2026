@@ -2,32 +2,38 @@
 id: vielen-dank
 chapter: Abschluss
 layout: closing
-minutes: 1
-sources: [U03, U04]
+minutes: 6
+sources: [S01, D02, U03, U04]
 ---
 
-# Vielen Dank für eure Aufmerksamkeit
+# Vielen Dank! Jetzt seid ihr dran.
+
+Bei welcher Aufgabe würdet ihr einen Coding-Agenten ausprobieren?
 
 ## Karten
 
 ### Dr. Lofi Dewanto
 > portrait: portraits/lofi.png
 > url: mailto:blasiuslofi.dewanto@devk.de
+> linkedin: https://www.linkedin.com/in/dr-lofi-dewanto/
 
 blasiuslofi.dewanto@devk.de
 
 ### Patrick van Issem
 > portrait: portraits/patrick.jpeg
 > url: mailto:patrick.vanissem@devk.de
+> linkedin: https://www.linkedin.com/in/patrick-van-issem-86925925b/
 
 patrick.vanissem@devk.de
 
 ## Kernaussage
 
-Wenn ihr Fragen habt oder Erfahrungen teilen möchtet, schreibt uns gerne.
+Fragen, Beispiele oder Erfahrungen? Schreibt uns oder vernetzt euch per QR-Code.
 
 ## Sprechernotizen
 
-Sprecher: Patrick
+Sprecher: Lofi
 
-Für die Fragen und den Austausch danken. Wer ein Beispiel oder eine offene Frage hat, kann sich bei uns beiden melden. Die Folie mit den Kontaktdaten stehen lassen und den Vortrag beenden.
+Kurz für die Aufmerksamkeit danken und die Fragerunde eröffnen, etwa fünf Minuten moderieren. Falls es still bleibt, die Einstiegsfrage von der Folie stellen und kurz warten. Lofi beantwortet Fragen zu Arbeitsweise und KissSDD; bei Cloud-Begleitung oder devkcode direkt an Patrick weitergeben und danach wieder moderieren.
+
+Zum Schluss auf die QR-Codes zu unseren LinkedIn-Profilen und die E-Mail-Adressen hinweisen, die Folie stehen lassen und den Vortrag gemeinsam beenden.

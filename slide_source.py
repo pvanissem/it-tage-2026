@@ -156,7 +156,7 @@ def _parse_slide(text):
                     attributes.append(card_rows.pop(0)[2:])
                 item = {'title': title, 'text': block_text(card_rows)}
                 item.update({key: scalar(value) for key, value in
-                             key_values(attributes, {'number', 'url', 'portrait'}).items()})
+                             key_values(attributes, {'number', 'url', 'portrait', 'linkedin'}).items()})
                 if not title or not item['text']:
                     raise ValueError('Jede Karte braucht einen Titel und Text.')
                 if 'url' in item and not (re.fullmatch(r'https?://[^\s<>"\x27]+', item['url'])
@@ -164,6 +164,9 @@ def _parse_slide(text):
                     raise ValueError('Karten-URLs müssen absolute HTTP(S)-URLs oder einfache mailto-Links sein.')
                 if 'portrait' in item and not (slide['layout'] == 'closing' and re.fullmatch(PORTRAIT_PATH, item['portrait'])):
                     raise ValueError('Kartenporträts benötigen das Layout closing und eine lokale Datei unter portraits/.')
+                if 'linkedin' in item and not (slide['layout'] == 'closing'
+                                               and re.fullmatch(r'https://www\.linkedin\.com/in/[A-Za-z0-9-]+/?', item['linkedin'])):
+                    raise ValueError('linkedin benötigt das Layout closing und eine Profil-URL https://www.linkedin.com/in/….')
                 slide['items'].append(item)
         elif name == 'Code':
             slide['code'] = fenced_text(content, 'text')
