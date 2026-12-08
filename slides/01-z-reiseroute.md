@@ -14,13 +14,13 @@ sources: [D02]
 
 Woher wir kommen und was DevRel bei uns bedeutet.
 
-### Bedarf
+### Cloud Strategie
 
-Wo Produktteams beim Cloud-Einstieg hängen bleiben.
+Wo Produktteams bei der Cloud-Strategie hängen bleiben.
 
 ### Shift Happens
 
-Wie KI-Agenten mitten in die Fahrt kamen.
+Wie KI uns kurz aus der Bahn geworfen hat.
 
 ### devkcode
 
@@ -36,7 +36,7 @@ Wie es weitergeht – und eure Fragen.
 
 ## Kernaussage
 
-Eine Reise mit Umwegen: Wir zeigen, was funktioniert hat und was nicht.
+Eine Reise mit Umwegen: Wo kommen wir her? Wo steuern wir hin?
 
 ## Sprechernotizen
 
