@@ -31,7 +31,7 @@ jobs:
           mkdir -p public/portraits public/pictures
           cp index.html deck.css deck.js public/
           cp portraits/patrick.jpeg portraits/lofi.png public/portraits/
-          cp pictures/it-tage-2026-cover.svg pictures/devrel-dreieck.svg pictures/agent_devk.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/
+          cp pictures/it-tage-2026-cover.svg pictures/devrel-dreieck.svg pictures/agent_devk.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg pictures/weihnachtsmarkt-koeln.jpg public/pictures/
           cp 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png' public/pictures/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
