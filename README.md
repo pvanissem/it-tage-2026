@@ -26,6 +26,7 @@ Review-Dateien bereit: nur an Loopback binden, nicht öffentlich betreiben.
 |---|---|
 | Nächste / vorherige Folie | Pfeiltasten, Bild auf/ab oder Buttons |
 | Erste / letzte Folie | Pos1 / Ende |
+| Weihnachtsmusik auf der Titelfolie an/aus | M (startet nach dem ersten Klick oder Tastendruck; „Jingle Bells“, gemeinfrei, im Browser erzeugt) |
 | Sprechernotizen | `N` oder „Notizen“; `Esc` schließt |
 | Übersicht | `O` oder „Übersicht“ |
 | Vollbild | `F` oder „Vollbild“, sofern vom Browser unterstützt; Steuerung unten bei Mauszeiger oder Tastaturfokus |

@@ -20,6 +20,128 @@
   let speakerWatch;
   let audience = false;
 
+  // Title-slide music: "Jingle Bells" (J. L. Pierpont, 1857, public domain), synthesised with
+  // the Web Audio API — bell melody, oom-pah bass and sleigh bells. No audio files, no network.
+  // Plays only in the audience/normal window, never in the speaker view. Key M toggles it.
+  const music = (() => {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || presenter) return { update() {}, unlock() {}, toggle() {} };
+    const hz = { C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196, A3: 220, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+    const tune = 'E5 1 E5 1 E5 2|E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5|E5 4|F5 1 F5 1 F5 1.5 F5 .5|F5 1 E5 1 E5 1 E5 .5 E5 .5|E5 1 D5 1 D5 1 E5 1|D5 2 G5 2|'
+      + 'E5 1 E5 1 E5 2|E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5|E5 4|F5 1 F5 1 F5 1.5 F5 .5|F5 1 E5 1 E5 1 E5 .5 E5 .5|G5 1 G5 1 F5 1 D5 1|C5 4';
+    const bars = tune.split('|').map(bar => bar.trim().split(' ').reduce((notes, v, i, all) => (i % 2 ? notes : notes.concat([[v, +all[i + 1]]])), []));
+    const chords = ['C3 G3', 'C3 G3', 'C3 G3', 'C3 G3', 'F3 C3', 'C3 G3', 'D3 A3', 'G3 D3', 'C3 G3', 'C3 G3', 'C3 G3', 'C3 G3', 'F3 C3', 'C3 G3', 'G3 D3', 'C3 G3'];
+    const beat = 60 / 168;
+    let ctx, master, noise, timer, muted = false, playing = false, bar = 0, nextBar = 0;
+
+    function bell(time, freq, length) {
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, time);
+      env.gain.exponentialRampToValueAtTime(0.32, time + 0.006);
+      env.gain.exponentialRampToValueAtTime(0.0001, time + Math.min(1.4, length * 1.1 + 0.25));
+      env.connect(master);
+      [[1, 'triangle', 1], [2.76, 'sine', 0.35], [5.4, 'sine', 0.12]].forEach(([ratio, type, level]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq * ratio;
+        gain.gain.value = level;
+        osc.connect(gain).connect(env);
+        osc.start(time);
+        osc.stop(time + 1.7);
+      });
+    }
+
+    function bass(time, freq) {
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      env.gain.setValueAtTime(0.0001, time);
+      env.gain.exponentialRampToValueAtTime(0.28, time + 0.01);
+      env.gain.exponentialRampToValueAtTime(0.0001, time + beat * 0.9);
+      osc.connect(env).connect(master);
+      osc.start(time);
+      osc.stop(time + beat);
+    }
+
+    function jingle(time, accent) {
+      // A sleigh-bell shake: a few quick high-passed noise grains.
+      for (let k = 0; k < 3; k++) {
+        const src = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const env = ctx.createGain();
+        const t = time + k * 0.018;
+        src.buffer = noise;
+        filter.type = 'bandpass';
+        filter.frequency.value = 7000 + k * 1500;
+        filter.Q.value = 3;
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.exponentialRampToValueAtTime((accent ? 0.5 : 0.25) / (k + 1), t + 0.004);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        src.connect(filter).connect(env).connect(master);
+        src.start(t, Math.random() * 0.5, 0.12);
+      }
+    }
+
+    function scheduleBar(start) {
+      let t = start;
+      bars[bar].forEach(([note, beats]) => { bell(t, hz[note], beats * beat); t += beats * beat; });
+      const [root, fifth] = chords[bar].split(' ');
+      [root, fifth, root, fifth].forEach((note, i) => bass(start + i * beat, hz[note]));
+      for (let i = 0; i < 8; i++) jingle(start + i * beat / 2, i % 2 === 0);
+      bar = (bar + 1) % bars.length;
+      return start + 4 * beat;
+    }
+
+    function tick() {
+      while (nextBar < ctx.currentTime + 0.6) nextBar = scheduleBar(Math.max(nextBar, ctx.currentTime + 0.05));
+    }
+
+    function start() {
+      if (!ctx) {
+        ctx = new AudioCtx();
+        master = ctx.createGain();
+        master.gain.value = 0;
+        master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        const data = noise.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (playing) return;
+      playing = true;
+      bar = 0;
+      nextBar = ctx.currentTime + 0.1;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 1.2);
+      tick();
+      timer = setInterval(tick, 150);
+    }
+
+    function stop() {
+      if (!playing) return;
+      playing = false;
+      clearInterval(timer);
+      const now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(0, now + 0.8);
+    }
+
+    function update() {
+      if (!muted && slides[index].classList.contains('hero')) start();
+      else stop();
+    }
+
+    return {
+      update,
+      unlock() { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); update(); },
+      toggle() { muted = !muted; update(); notify(muted ? 'Musik aus (M schaltet sie wieder ein).' : 'Musik an.'); },
+    };
+  })();
+
   function hashIndex() {
     try { return byId.get(decodeURIComponent(location.hash.slice(1))) ?? 0; }
     catch (_) { return 0; }
@@ -75,6 +197,7 @@
       catch (_) { location.hash = slide.id; }
     }
     if (audience) send(speakerWindow, 'slide', slide.id);
+    music.update();
   }
 
   function fit() {
@@ -215,6 +338,7 @@
       home: () => select(0), end: () => select(slides.length - 1)
     };
     if (!presenter) handlers.f = fullscreen;
+    if (!presenter) handlers.m = () => music.toggle();
     if (!audience) handlers.o = () => overview.showModal();
     if (!presenter && !audience) handlers.n = () => notes();
     if (Object.prototype.hasOwnProperty.call(handlers, key)) { event.preventDefault(); handlers[key](); }
@@ -233,6 +357,8 @@
   }, { passive: true });
   get('deck').addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
+  // Browsers only allow audio after a user gesture; retry the title music on the first one.
+  ['keydown', 'pointerdown'].forEach(type => window.addEventListener(type, () => music.unlock(), { capture: true }));
   // Only activate single-slide mode after every control has been initialized.
   root.classList.add('enhanced');
   if (presenter) {
