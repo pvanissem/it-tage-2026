@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 PORTRAIT_PATH = r'portraits/[a-z0-9-]+\.(jpg|jpeg|png|webp)'
 MAILTO = r'mailto:[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 LAYOUTS = {'hero', 'statement', 'cards', 'timeline', 'split', 'journey', 'pairs',
-           'platform', 'architecture', 'demo', 'terminal', 'evidence', 'closing', 'speaker', 'alarm', 'picture'}
+           'platform', 'architecture', 'demo', 'terminal', 'evidence', 'closing', 'speaker', 'alarm', 'picture', 'comparison'}
 OPTIONAL_FIELDS = {'backup', 'portrait', 'picture', 'picture-alt'}
 FIELDS = {'id', 'chapter', 'layout', 'minutes', 'sources'} | OPTIONAL_FIELDS
 
@@ -168,6 +168,8 @@ def _parse_slide(text):
                                                and re.fullmatch(r'https://www\.linkedin\.com/in/[A-Za-z0-9-]+/?', item['linkedin'])):
                     raise ValueError('linkedin benötigt das Layout closing und eine Profil-URL https://www.linkedin.com/in/….')
                 slide['items'].append(item)
+        elif name == 'Tabelle':
+            slide['table'] = parse_table(content)
         elif name == 'Code':
             slide['code'] = fenced_text(content, 'text')
         elif name == 'Diagramm':
@@ -178,6 +180,8 @@ def _parse_slide(text):
         raise ValueError('Sprechernotizen fehlen.')
     if not slide.get('takeaway'):
         slide.pop('takeaway', None)
+    if (slide['layout'] == 'comparison') != ('table' in slide):
+        raise ValueError('Das Layout comparison benötigt genau einen Abschnitt ## Tabelle (und umgekehrt).')
     if slide['layout'] == 'platform':
         validate_diagram(slide.get('diagram'))
     elif 'diagram' in slide:
@@ -186,6 +190,26 @@ def _parse_slide(text):
         raise ValueError('Plattformdiagramme können nicht mit Karten oder Code kombiniert werden.')
     return slide
 
+
+
+def parse_table(content):
+    """Markdown pipe table; first row is the header, an optional '> auswahl: X' marks the chosen column."""
+    rows, chosen = [], None
+    for line in block_text(content).splitlines():
+        line = line.strip()
+        if line.startswith('> auswahl: '):
+            chosen = scalar(line[len('> auswahl: '):])
+        elif line.startswith('|') and line.endswith('|'):
+            cells = [cell.strip() for cell in line[1:-1].split('|')]
+            if not all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells):
+                rows.append(cells)
+        elif line:
+            raise ValueError('Tabelle: nur Zeilen der Form | a | b | und optional > auswahl: Spalte.')
+    if len(rows) < 2 or len(rows[0]) < 3 or any(len(row) != len(rows[0]) for row in rows):
+        raise ValueError('Tabelle braucht eine Kopfzeile, mindestens eine Datenzeile, zwei Vergleichsspalten und gleich viele Zellen je Zeile.')
+    if chosen is not None and chosen not in rows[0][1:]:
+        raise ValueError('auswahl muss einer Spaltenüberschrift der Tabelle entsprechen.')
+    return {'header': rows[0], 'rows': rows[1:], 'chosen': chosen}
 
 def validate_diagram(diagram):
     keys = {'products', 'salesPlatform', 'crossCutting', 'foundation', 'capabilities', 'highlight'}

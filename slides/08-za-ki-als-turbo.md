@@ -2,7 +2,7 @@
 id: ki-als-turbo
 chapter: Shift Happens
 layout: split
-minutes: 1
+minutes: 2
 sources: [D02, S08, S12, S20, S21]
 ---
 
@@ -26,4 +26,6 @@ Der Chatbot zeigt den Weg. Der Agent hilft, den nächsten Schritt im eigenen Pro
 
 Sprecher: Lofi
 
-Den Unterschied an zwei Fragen zeigen: „Wie läuft das erste Deployment?“ lässt sich über Anleitungen beantworten. „Was fehlt in unserem Repository?“ braucht Kontext aus dem Projekt. Keine Zeitersparnis behaupten: Wir haben sie nicht gemessen. Auf der nächsten Folie zeigen, wie der Agent im Repository vorgeht.
+Den Unterschied an zwei Fragen zeigen: „Wie läuft das erste Deployment?“ lässt sich über Anleitungen beantworten. „Was fehlt in unserem Repository?“ braucht Kontext aus dem Projekt. Keine Zeitersparnis behaupten: Wir haben sie nicht gemessen. Beim Terminal kurz andeuten, wie der Agent im Repository vorgeht: erst README und Build-Datei lesen, dann einen Testbefehl vorschlagen, den ein Mensch prüft.
+
+Übergabe an Patrick: „Was genau waren nun unsere Schritte im Unternehmen?“

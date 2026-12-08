@@ -148,8 +148,8 @@ class DeckStructure(unittest.TestCase):
     def test_researched_timeline_and_historical_boundaries(self):
         slides = {slide['id']: slide for slide in DATA['slides']}
         ids = list(slides)
-        self.assertLess(ids.index('was-ist-ein-agent'), ids.index('warum-devkcode'))
-        self.assertLess(ids.index('warum-devkcode'), ids.index('opencode-devkcode'))
+        self.assertLess(ids.index('ki-als-turbo'), ids.index('warum-devkcode'))
+        self.assertLess(ids.index('warum-devkcode'), ids.index('leitplanken'))
         team = slides['team-im-aufbau']
         self.assertEqual(len(team['items']), 4)
         # Wording is editable content, not a technical contract.
@@ -163,24 +163,46 @@ class DeckStructure(unittest.TestCase):
 
     def test_outlook_covers_toe_and_closes_with_the_ide_screenshot(self):
         slides = {slide['id']: slide for slide in DATA['slides']}
-        outlook = slides['naechster-schritt']
-        self.assertEqual([item['title'] for item in outlook['items']], ['Technologie', 'Organisation', 'Umfeld'])
         main_ids = [s['id'] for s in DATA['slides'] if not s.get('backup')]
-        self.assertEqual(main_ids[-4:], ['kisssdd-prozess', 'naechster-schritt', 'ide-ausblick', 'vielen-dank'])
-        self.assertEqual(slides['ide-ausblick']['chapter'], 'Ausblick')
-        self.assertEqual(slides['ide-ausblick']['picture'], 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png')
-        for slide_id in ('team-im-aufbau', 'unser-auftrag', 'opencode-devkcode', 'sdd', 'naechster-schritt'):
+        self.assertEqual(main_ids[-6:], ['kisssdd-prozess', 'zusammenfassung', 'toe-technology',
+                                         'toe-organization', 'toe-environment', 'vielen-dank'])
+        self.assertEqual(slides['zusammenfassung']['title'], 'Zusammenfassung und Ausblick')
+        self.assertEqual([slides[f'toe-{k}']['chapter'] for k in ('technology', 'organization', 'environment')],
+                         ['Ausblick · Technology', 'Ausblick · Organization', 'Ausblick · Environment'])
+        self.assertEqual(slides['toe-technology']['picture'], 'pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png')
+        for slide_id in ('team-im-aufbau', 'unser-auftrag', 'sdd', 'toe-organization'):
             self.assertIn('S24', slides[slide_id]['sources'])
         self.assertNotIn('478449336', self.markup)
         self.assertNotRegex(self.markup, r'\bDMS\b')
-        self.assertNotIn('Pilot ab Januar', ' '.join(item['text'] for item in outlook['items']))
+        self.assertNotIn('Pilot ab Januar', ' '.join(item['text'] for item in slides['toe-organization']['items']))
+
+    def test_sandbox_comparison_table_highlights_nono(self):
+        slide = next(s for s in DATA['slides'] if s['id'] == 'warum-devkcode')
+        self.assertEqual(slide['layout'], 'comparison')
+        self.assertEqual(slide['table']['header'][1:], ['nono.sh', 'Docker Sandboxes (sbx)', 'NVIDIA OpenShell'])
+        self.assertEqual(slide['table']['chosen'], 'nono.sh')
+        import build
+        rendered = build.render_slide(slide, 1, 1, 'X')
+        self.assertIn('<th scope="col" class="is-chosen"><span class="choice-badge">Unsere Wahl</span>nono.sh</th>', rendered)
+        self.assertEqual(rendered.count('<td class="is-chosen">'), len(slide['table']['rows']))
+        self.assertNotIn('devkcode', slide['title'] + ' '.join(c for row in slide['table']['rows'] for c in row))
+
+    def test_comparison_table_validation(self):
+        base = SAMPLE_SLIDE.replace('layout: statement', 'layout: comparison').replace(
+            '## Kernaussage', '## Tabelle\n\n> auswahl: A\n\n| | A | B |\n|---|---|---|\n| x | 1 | 2 |\n\n## Kernaussage')
+        self.assertEqual(parse_slide(base)['table'], {'header': ['', 'A', 'B'], 'rows': [['x', '1', '2']], 'chosen': 'A'})
+        for broken, message in [(base.replace('> auswahl: A', '> auswahl: C'), 'auswahl'),
+                                (base.replace('| x | 1 | 2 |', '| x | 1 |'), 'Tabelle braucht'),
+                                (base.replace('layout: comparison', 'layout: statement'), 'comparison')]:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                parse_slide(broken)
 
     def test_thank_you_is_last_and_replaces_all_backups(self):
         self.assertFalse(any(s.get('backup') for s in DATA['slides']))
         slide = DATA['slides'][-1]
         self.assertEqual(slide['id'], 'vielen-dank')
         self.assertEqual(slide['title'], 'Vielen Dank! Jetzt seid ihr dran.')
-        self.assertEqual(slide['minutes'], 6)  # merged Q&A (5) + thank-you (1)
+        self.assertEqual(slide['minutes'], 5)  # Q&A (4) + thank-you (1)
         self.assertEqual([(i['portrait'], i['url']) for i in slide['items']],
                          [('portraits/lofi.png', 'mailto:blasiuslofi.dewanto@devk.de'),
                           ('portraits/patrick.jpeg', 'mailto:patrick.vanissem@devk.de')])
@@ -220,9 +242,9 @@ class DeckStructure(unittest.TestCase):
     def test_alarm_slide_position_and_layout(self):
         ids = [slide['id'] for slide in DATA['slides']]
         position = ids.index('roter-alarm')
-        self.assertEqual(ids[position - 1:position + 5],
+        self.assertEqual(ids[position - 1:position + 4],
                          ['was-wir-gehoert-haben', 'roter-alarm', 'agent-ueberblick',
-                          'ki-als-turbo', 'was-ist-ein-agent', 'von-needs-zu-hilfen'])
+                          'ki-als-turbo', 'von-needs-zu-hilfen'])
         alarm = next(a for tag, a in self.elements if tag == 'section' and a['id'] == 'roter-alarm')
         self.assertIn('alarm', alarm['class'].split())
         self.assertEqual(alarm['data-minutes'], '1')
@@ -245,7 +267,7 @@ class DeckStructure(unittest.TestCase):
         sections = [a for tag, a in self.elements if tag == 'section']
         self.assertEqual([a['id'] for a in sections if a['data-chapter'] == 'Shift Happens'],
                          ['roter-alarm', 'agent-ueberblick', 'ki-als-turbo',
-                          'was-ist-ein-agent', 'von-needs-zu-hilfen'])
+                          'von-needs-zu-hilfen'])
         self.assertNotIn('Der Shift', {a['data-chapter'] for a in sections})
 
     def test_one_markdown_source_per_slide(self):
@@ -261,7 +283,7 @@ class DeckStructure(unittest.TestCase):
                                     'mkdir public', 'cp index.html deck.css deck.js public/',
                                      'mkdir public/portraits', 'cp portraits/patrick.jpeg portraits/lofi.png public/portraits/',
                                      'mkdir public/pictures',
-                                       'cp pictures/it-tage-2026-cover.svg pictures/devrel-dreieck.svg pictures/agent_devk.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg public/pictures/',
+                                       'cp pictures/it-tage-2026-cover.svg pictures/devrel-dreieck.svg pictures/agent_devk.png pictures/sandbox-isolation.svg pictures/kisssdd-de.jpg pictures/weihnachtsmarkt-koeln.jpg public/pictures/',
                                       'cp "pictures/Bildschirmfoto 2026-12-01 um 17.27.55.png" public/pictures/'])
         self.assertIn('    publish: public\n', config)
         self.assertIn('    access: developer\n', config)

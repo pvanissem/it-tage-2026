@@ -111,6 +111,21 @@ def render_xmas_frame():
     </div>'''
 
 
+def render_table(table):
+    """Comparison table; the chosen column is highlighted and badged."""
+    chosen = [cell == table['chosen'] for cell in table['header']]
+    badge = '<span class="choice-badge">Unsere Wahl</span>'
+
+    def mark(i):
+        return ' class="is-chosen"' if chosen[i] else ''
+
+    head = ''.join(f'<th scope="col"{mark(i)}>{badge if chosen[i] else ""}{esc(cell)}</th>'
+                   for i, cell in enumerate(table['header']))
+    body = ''.join('<tr>' + ''.join(f'<th scope="row">{esc(cell)}</th>' if i == 0 else f'<td{mark(i)}>{esc(cell)}</td>'
+                                    for i, cell in enumerate(row)) + '</tr>' for row in table['rows'])
+    return f'<table class="comparison-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+
 def render_note_text(text):
     paragraphs = []
     for paragraph in re.split(r'\n[ \t]*\n+', text):
@@ -158,6 +173,8 @@ def render_slide(slide, index, total, speakers):
                         f'<a href="{esc(item["linkedin"])}" target="_blank" rel="noopener noreferrer">in/{esc(handle)}</a></p>')
         cards.append(f'<div class="card card-{n + 1}">{portrait}{number}{heading}{text}{linkedin}</div>')
     items = render_platform(slide['diagram']) if layout == 'platform' else (f'<div class="items">{"".join(cards)}</div>' if cards else '')
+    if 'table' in slide:
+        items = render_table(slide['table'])
     code = f'<pre class="terminal"><code>{esc(slide["code"])}</code></pre>' if slide.get('code') else ''
     takeaway = f'<p class="takeaway">{lines(slide["takeaway"])}</p>' if slide.get('takeaway') else ''
     art = ''

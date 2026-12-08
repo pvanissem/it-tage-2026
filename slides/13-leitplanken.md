@@ -1,6 +1,6 @@
 ---
 id: leitplanken
-chapter: devkcode
+chapter: Sichere Nutzung von OpenCode
 layout: picture
 minutes: 2
 sources: [S26]

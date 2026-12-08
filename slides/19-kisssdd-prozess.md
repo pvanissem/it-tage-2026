@@ -20,4 +20,4 @@ Sprecher: Lofi
 
 Am Formular-Beispiel entlanggehen: Funktional klären, welche Titel gültig sind; technisch, wo die Validierung hingehört. Auf die zwei Prüfpunkte zeigen: Das Team gibt zuerst den Plan frei und prüft nach Implementierung und Tests das Ergebnis gegen die Kriterien. KissSDD ist eine mögliche Arbeitsweise, kein verbindlicher DEVK-Prozess. Keine gemessenen Geschwindigkeits- oder Qualitätsgewinne ableiten.
 
-Übergabe an Patrick: „Damit haben wir eine mögliche Arbeitsweise. Patrick, welche Fragen bleiben für den nächsten Schritt offen?“
+Übergabe an Patrick: „Damit haben wir eine mögliche Arbeitsweise. Patrick, was nehmen wir von unserer Reise mit?“

@@ -1,33 +1,36 @@
 ---
 id: von-needs-zu-hilfen
 chapter: Shift Happens
-layout: pairs
+layout: cards
 minutes: 1
 sources: [S09, S10, S11, S12, S23]
 ---
 
-# Welche Hilfe passt zu welcher Hürde?
+# Wie DevRel die Nutzung von Agenten orchestrieren kann
 
 ## Karten
 
-### „Wie starte ich?“
+### Wissen bündeln
+> number: 01
 
-Onboarding-Seiten und ein Lese-Assistent helfen beim Einrichten von Rechner und Arbeitsumgebung.
+Wissen sammeln, Knowledge-Bases aufbauen und passende Agenten mit Spring AI und Subagenten bereitstellen.
 
-### „Wie gehe ich in die Cloud und was muss ich dafür ändern?“
+### Teams befähigen
+> number: 02
 
-Cloud-Anleitungen zeigen den Weg; ein Coding-Agent schlägt die nötigen Änderungen direkt im Repository vor. Das Team prüft und deployt selbst.
+In Workshops agentisches Arbeiten mit Coding-Agenten vermitteln und die Teams zum Ausprobieren anregen.
 
-### „Wie lernen wir voneinander?“
+### Community aufbauen
+> number: 03
 
-In Workshops können Teams Beispiele und Erfahrungen aus ihren Cloud-Vorhaben teilen. Dazu bauen wir eine Entwickler-Community auf.
+Eine Entwickler-Community, in der alle vom Know-how der anderen profitieren – und Silo-Denken im Unternehmen abgebaut wird.
 
 ## Kernaussage
 
-Bei Routine und Code-Änderungen unterstützen Agenten – für Zuständigkeiten, Austausch und Umsetzung braucht es weiter Menschen.
+DevRel stellt bereit, befähigt und vernetzt – Umsetzung und Entscheidungen bleiben bei den Teams.
 
 ## Sprechernotizen
 
 Sprecher: Patrick
 
-Je eine Hürde mit einer Hilfe verbinden: Einrichtung mit Onboarding-Material, Änderungen am Projekt mit Anleitungen und Coding-Agenten, Erfahrungsaustausch mit Workshops und Community. Zugänge und Deployments bleiben beim Team. Bei Rückfragen: Der DEVK Dev Buddy ist ein separater Webassistent mit Lesezugriff. Dann zur Entstehung von devkcode wechseln.
+Unsere drei Schritte im Unternehmen zeigen. Erstens: Wissen sammeln, daraus Knowledge-Bases aufbauen und passende Agenten mit Spring AI und Subagenten bereitstellen. Zweitens: In Workshops agentisches Arbeiten mit Coding-Agenten vermitteln und die Teams zum Ausprobieren anregen. Drittens: Eine Entwickler-Community aufbauen, damit alle vom Know-how der anderen profitieren und wir das Silo-Denken abbauen. Dann zur Frage wechseln, wie wir OpenCode sicher nutzen.

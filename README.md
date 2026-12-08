@@ -189,7 +189,9 @@ Mit `> linkedin: https://www.linkedin.com/in/profil/` zeigt eine `closing`-Karte
 zusätzlich den Profil-Link und einen beim Build erzeugten QR-Code.
 Verfügbare Layouts:
 `hero`, `statement`, `cards`, `timeline`, `split`, `journey`, `pairs`,
-`platform`, `architecture`, `demo`, `terminal`, `evidence`, `closing`, `speaker`, `alarm`, `picture`.
+`platform`, `architecture`, `demo`, `terminal`, `evidence`, `closing`, `speaker`, `alarm`, `picture`, `comparison`.
+`comparison` erwartet statt `## Karten` einen Abschnitt `## Tabelle` mit einer Markdown-Tabelle
+(Kopfzeile = Optionen, erste Spalte = Kriterien); `> auswahl: Spaltenname` hebt die gewählte Option hervor.
 Die bestehenden Dateien dienen als Beispiele für passende Kartenzahlen.
 
 - Deckblatt: `layout: hero` verwendet die nachgezeichnete IT-Tage-Grafik aus

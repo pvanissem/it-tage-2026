@@ -1,36 +1,33 @@
 ---
 id: warum-devkcode
-chapter: devkcode
-layout: cards
-minutes: 1
-sources: [S13, S14, S20]
+chapter: Sichere Nutzung von OpenCode
+layout: comparison
+minutes: 2
+sources: [S13, S20, S28, S29, S30]
 ---
 
-# Wie devkcode im Juli entstand
+# OpenCode sicher nutzen: Welche Sandbox?
 
-## Karten
+Ein Coding-Agent soll im Projekt arbeiten, aber nicht auf den ganzen Rechner zugreifen.
 
-### Ausgangsfrage
-> number: 01
+## Tabelle
 
-Wie können wir Coding-Agenten auf Entwicklerrechnern einsetzen, ohne ihnen Zugriff auf alles zu geben?
+> auswahl: nono.sh
 
-### Sandbox
-> number: 02
-
-Wir probierten verschiedene Ansätze aus und entschieden uns für nono.sh in Kombination mit OpenCode.
-
-### Erste Version
-> number: 03
-
-Ende Juli stand devkcode einer kleinen Gruppe erfahrener Nutzer zur Verfügung.
+| | nono.sh | Docker Sandboxes (sbx) | NVIDIA OpenShell |
+|---|---|---|---|
+| Isolation | Kernel-Sandbox: Landlock (Linux), Seatbelt (macOS) | microVM mit eigenem Kernel je Agent | Sandbox-Runtime mit Supervisor und Gateway |
+| Aufwand am Notebook | ein Befehl, kein Container, keine VM | sbx-CLI, eine VM pro Agent | Gateway plus Docker, Podman oder Kubernetes |
+| Regeln | Profile für Pfade und Netz, auch für OpenCode | Netzwerkregeln; zentrale Policies kostenpflichtig | YAML-Policies, standardmäßig alles verboten |
+| Lizenz | Open Source | lokal kostenlos, Cloud kostenpflichtig | Open Source |
+| Unser Fazit | leichtgewichtig, direkt auf dem Entwicklerrechner | starke Isolation, aber VM-Overhead | eher für Plattform- und Cluster-Betrieb |
 
 ## Kernaussage
 
-Für ein eigenes Werkzeug müssen wir auch Pflege und Betrieb einplanen.
+Wir haben uns für nono.sh entschieden: Der Kernel setzt die Grenzen durch – ohne Container oder VM.
 
 ## Sprechernotizen
 
 Sprecher: Patrick
 
-Mit der Ausgangsfrage anfangen: Welche Rechte braucht ein Coding-Agent auf einem Entwicklerrechner wirklich? Dann vom Versuch mit nono zur ersten devkcode-Version für einen kleinen Kreis Ende Juli. Das ist der damalige Stand, keine Aussage über heutige Freigaben. Anschließend OpenCode und devkcode auseinanderhalten.
+Mit der Frage einsteigen: Welche Rechte braucht ein Coding-Agent auf dem Entwicklerrechner wirklich? Dann die drei Kandidaten zeilenweise vergleichen. Docker Sandboxes isolieren am stärksten, kosten aber eine VM pro Agent. OpenShell ist eher für den Betrieb auf Plattform- oder Cluster-Ebene gedacht. nono nutzt die Sandbox-Mechanismen des Betriebssystems direkt, startet mit einem Befehl und bringt fertige Profile für OpenCode mit. Die Angaben zu Docker und NVIDIA sind Herstellerangaben, keine eigene Sicherheitsbewertung. Dann anhand der Grafik zeigen, wo die Grenzen der Sandbox tatsächlich greifen.

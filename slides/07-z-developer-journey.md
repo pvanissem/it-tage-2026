@@ -6,9 +6,9 @@ minutes: 1
 sources: [S01, S08, S10, S11, S23]
 ---
 
-# Vom ersten Setup bis zum Review
+# Vom ersten Setup bis zur Umsetzung
 
-Entlang dieser vier Schritte haben wir geschaut, wo Teams beim Cloud-Einstieg ins Stocken geraten.
+Die Hürden auf dem Weg in die Cloud hatten wir identifiziert. Dann wollten wir mit den Teams ins Doing gehen.
 
 ## Karten
 
@@ -22,18 +22,14 @@ Code, Cloud-Standards und passende Beispiele finden
 
 ### Umsetzung
 
-Eine kleine Änderung planen, umsetzen und testen
-
-### Übergabe
-
-Änderungen und Testergebnisse gemeinsam prüfen
+Gemeinsam mit den Teams ins Doing gehen – ausgebremst vom Betriebsalltag
 
 ## Kernaussage
 
-Unser Zielbild dahinter: ein wiederholbarer Standardweg, der zeigt, was als Nächstes ansteht und wo es Hilfe gibt.
+„Bis Ende des Jahres haben wir keine Zeit, uns mit der Cloud zu beschäftigen.“ – Rückmeldung aus den Produktteams
 
 ## Sprechernotizen
 
 Sprecher: Patrick
 
-Den Weg am Beispiel eines Teams verfolgen: vom ersten Setup bis zum Review. Der Golden Path ist das Ziel, erprobte Schritte wiederverwendbar zu machen, kein bereits ausgerollter Standard. Dann zu den Stellen wechseln, an denen die Teams tatsächlich ins Stocken geraten.
+Den Weg am Beispiel eines Teams verfolgen: Einstieg und Orientierung haben wir gemeinsam durchleuchtet und die Hürden identifiziert. Bei der Umsetzung lag unser eigentliches Problem: Wir wollten mit den Teams ins Doing gehen, aber der Betriebsalltag hat uns ausgebremst. Das Zitat stehen lassen, kurze Pause. Dann zu den Stellen wechseln, an denen die Teams tatsächlich ins Stocken geraten.
