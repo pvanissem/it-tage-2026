@@ -19,12 +19,14 @@ Hat zuvor Java-Anwendungen in den Produktteams entwickelt.
 
 ### DevRel
 
-Begleitet Produktteams beim Cloud-Einstieg und beim Einsatz von KI in der Entwicklung.
+Begleitet Produktteams beim Cloud-Einstieg und beim Einsatz von KI in der Softwareentwicklung.
+Developer Relations ist ein wichtige Erweiterung auch im internen Plattform Kontext.
 
 ## Sprechernotizen
 
 Sprecher: Patrick
 
-Den eigenen Weg kurz beschreiben: von der Java-Entwicklung in den Produktteams ins DevRel-Plattformteam. Heute begleite ich Teams beim Cloud-Einstieg und beim Einsatz von KI in der Entwicklung.
+- 5 Jahre Java Entwickler der Vertriebsanwendungen, seit Anfang 2026 Mitgründer des neuen Devrel Teams
+- Bilden die Brücke zwischen der Internal Developer Plattform und den Produktteams.
 
 Weiter zur Reiseroute: kurz zeigen, wohin uns der Vortrag führt.

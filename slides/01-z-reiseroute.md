@@ -42,6 +42,7 @@ Eine Reise mit Umwegen: Wo kommen wir her? Wo steuern wir hin?
 
 Sprecher: Patrick
 
-Nur etwa 20 Sekunden: die Route zeigen, nicht jede Etappe erklären. Wir starten bei unserer Ausgangslage und dem Bedarf der Produktteams, dann kam mit der KI der eigentliche Shift. Daraus folgten die sichere Nutzung von OpenCode in der Sandbox und unser Enablement mit KissSDD. Zum Schluss ein Ausblick und Zeit für Fragen.
+- Überblick unserer Reise bis zum heutigen Tag
+- Wir werden euch den Weg bis zum Shift ein wenig Näher bringen und hinten raus einen Ausblick geben.
 
 Übergabe an Lofi: „Lofi, ihr wart mit dem Vertrieb die ersten in der Cloud. Du bist der Grund, warum ich im Namen des DevRel Teams reden darf? Wie kam es denn dazu?“

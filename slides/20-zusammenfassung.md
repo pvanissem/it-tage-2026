@@ -18,4 +18,5 @@ Was für Take-Aways können wir von unserer Reise mitbringen?
 
 Sprecher: Patrick
 
-Kurz innehalten und die Reise zusammenfassen: vom Cloud-Auftrag über den KI-Shift bis zur sicheren Nutzung von Coding-Agenten und KissSDD. Dann ankündigen, dass wir unsere Take-Aways entlang von drei Perspektiven ordnen: Technology, Organization und Environment.
+Kurz innehalten und die Reise zusammenfassen: vom Cloud-Auftrag über den KI-Shift bis zur sicheren Nutzung von Coding-Agenten und KissSDD. 
+Dann ankündigen, dass wir unsere Take-Aways entlang von drei Perspektiven ordnen: Technology, Organization und Environment.

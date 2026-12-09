@@ -28,6 +28,7 @@ Wie wir Produktteams beim Cloud-Einstieg begleiten und wo KI-Agenten dabei helfe
 
 Sprecher: Patrick
 
-Mit unserem Auftrag einsteigen: Produktteams beim Wechsel in die Cloud begleiten. Kurz darauf kam die Frage dazu, wo KI bei dieser Arbeit helfen kann. Heute zeigen wir, was wir ausprobiert haben und wo das Team weiterhin selbst entscheiden muss.
+- Nehmen euch mit auf die Reise der DEVK ein internes Developer Relations Team zu stuffen und aufzubauen
+- DEVK (DEVK Deutsche Eisenbahn Versicherung Sach- und HUK-Versicherungsverein a.G.) ist privates Versicherungsunternehmen mit Sitz in Köln
 
 Übergabe an Lofi: „Bevor wir einsteigen: Lofi, magst du dich kurz vorstellen?“

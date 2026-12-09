@@ -38,5 +38,5 @@ Mit dem kleinen Team haben wir auf Anleitungen und Beispiele gesetzt, die mehrer
 
 Sprecher: Patrick
 
-Vom kleinen Start zum vierköpfigen Kernteam erzählen. Die Zahlen zeigen Teamgröße, nicht Vollzeitstellen. Deshalb haben wir auf Anleitungen und Beispiele gesetzt, die mehreren Teams helfen. Beim Kickoff am 19.11. haben wir die Aufgaben geschärft; die Ergebnisse waren noch in Abstimmung. Danach zeigen, was wir in den Teams gehört haben.
+Langsam und schwierig gestartet wurde das Team im Lauf des ersten Jahres erst komplett gestuffed.
 - Das Profil "Interner DevRel Engineer" ist gar nicht so leicht zu finden. --> Technisch fit sein, Open Minded, Soft Skills

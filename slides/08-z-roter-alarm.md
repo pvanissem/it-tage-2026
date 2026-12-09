@@ -18,6 +18,7 @@ Mit unserem kleinen Team skalieren wir nicht über Einzeltermine. KI-Werkzeuge w
 
 Sprecher: Patrick
 
-Nach dem Folienwechsel kurz pausieren. Die Hürden blieben, aber wir konnten nicht jede wiederkehrende Frage mit jedem Team einzeln bearbeiten. KI war ein möglicher Ansatz zur Entlastung, keine fertige Lösung.
+Nach dem Folienwechsel kurz pausieren. 
+- Die Probleme blieben, aber wir konnten nicht jede wiederkehrende Frage mit jedem Team einzeln bearbeiten. KI war ein möglicher Ansatz zur Entlastung, ein möglicher großer Hebel.
 
 Übergabe an Lofi: „Bevor wir zeigen, was wir ausprobiert haben: Lofi, was ist ein KI-Agent überhaupt?“

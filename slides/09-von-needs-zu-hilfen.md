@@ -33,4 +33,6 @@ DevRel stellt bereit, befähigt und vernetzt – Umsetzung und Entscheidungen bl
 
 Sprecher: Patrick
 
-Unsere drei Schritte im Unternehmen zeigen. Erstens: Wissen sammeln, daraus Knowledge-Bases aufbauen und passende Agenten mit Spring AI und Subagenten bereitstellen. Zweitens: In Workshops agentisches Arbeiten mit Coding-Agenten vermitteln und die Teams zum Ausprobieren anregen. Drittens: Eine Entwickler-Community aufbauen, damit alle vom Know-how der anderen profitieren und wir das Silo-Denken abbauen. Dann zur Frage wechseln, wie wir OpenCode sicher nutzen.
+Unsere drei Schritte im Unternehmen zeigen. Erstens: Wissen sammeln, daraus Knowledge-Bases aufbauen und passende Agenten mit Spring AI und Subagenten bereitstellen. 
+Zweitens: In Workshops agentisches Arbeiten mit Coding-Agenten vermitteln und die Teams zum Ausprobieren anregen. 
+Drittens: Eine Entwickler-Community aufbauen, damit alle vom Know-how der anderen profitieren und wir das Silo-Denken abbauen. Dann zur Frage wechseln, wie wir OpenCode sicher nutzen.
