@@ -19,4 +19,4 @@ Welche Vorgehensweisen haben sich bewährt, und wie helfen wir anderen Teams, si
 
 Sprecher: Lofi
 
-Ins Publikum fragen: „Wer hat schon mal länger auf einen Zugang gewartet, als das erste Deployment gedauert hat?“ Kurz auf Handzeichen warten. Genau solche Hindernisse zwischen Anleitung und Umsetzung sind der Einstieg in DevRel.
+Ins Publikum fragen: „Wer kennt so Onboarding Prozesse bei größeren oder regulierten Unternehmen“ Kurz auf Handzeichen warten. Genau solche Hindernisse zwischen Anleitung und Umsetzung sind der Einstieg in DevRel.
