@@ -10,11 +10,11 @@ sources: [D02, S08, S12, S20, S21]
 
 ## Karten
 
-### Im Browser: Wissen finden
+### Im Browser: Wissen finden durch "Dev-Buddies"
 
 „Wie läuft unser erstes Cloud-Deployment ab?“ Ein Wissens-Chatbot erklärt die Schritte und verweist auf passende Anleitungen.
 
-### Am Entwicklerrechner: Im Projekt arbeiten
+### Am Entwicklerrechner: Im Projekt arbeiten mit OpenCode
 
 „Was fehlt in diesem Repository noch fürs erste Deployment?“ Ein Coding-Agent prüft die Projektdateien mit freigegebenen Werkzeugen, schlägt konkrete Änderungen vor und führt sie auf Befehl aus.
 
