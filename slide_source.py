@@ -213,8 +213,10 @@ def parse_table(content):
 
 def validate_diagram(diagram):
     keys = {'products', 'salesPlatform', 'crossCutting', 'foundation', 'capabilities', 'highlight'}
-    if not isinstance(diagram, dict) or set(diagram) != keys:
-        raise ValueError('Plattformdiagramm benötigt products, salesPlatform, crossCutting, foundation, capabilities und highlight.')
+    if not isinstance(diagram, dict) or not keys <= set(diagram) or set(diagram) - keys - {'onPremise'}:
+        raise ValueError('Plattformdiagramm benötigt products, salesPlatform, crossCutting, foundation, capabilities und highlight (optional onPremise).')
+    if 'onPremise' in diagram and (not isinstance(diagram['onPremise'], str) or not diagram['onPremise']):
+        raise ValueError('Diagrammfeld onPremise muss Text enthalten.')
     for key in ('products', 'crossCutting', 'capabilities'):
         if not isinstance(diagram[key], list) or not diagram[key] or not all(isinstance(value, str) and value for value in diagram[key]):
             raise ValueError(f'Diagrammfeld {key} muss eine nichtleere Textliste sein.')

@@ -326,7 +326,9 @@ class DeckStructure(unittest.TestCase):
         rendered = build.render_platform(slide['diagram'])
         elements = Elements(rendered).elements
         self.assertEqual(sum(a.get('class') == 'platform-capability is-devrel' for _, a in elements), 1)
-        for label in [*slide['diagram']['products'], *slide['diagram']['capabilities'], *slide['diagram']['crossCutting'], slide['diagram']['salesPlatform'], slide['diagram']['foundation']]:
+        self.assertEqual(slide['diagram']['onPremise'], 'On-Premise Produktteams')
+        self.assertEqual(sum(a.get('class') == 'on-premise-teams' for _, a in elements), 1)
+        for label in [*slide['diagram']['products'], *slide['diagram']['capabilities'], *slide['diagram']['crossCutting'], slide['diagram']['salesPlatform'], slide['diagram']['foundation'], slide['diagram']['onPremise']]:
             self.assertIn(build.esc(label), rendered)
         self.assertIn(rendered, self.markup)
 
@@ -444,7 +446,7 @@ Zweite Textzeile
 
     def test_rejects_invalid_diagram(self):
         diagram = next(s['diagram'] for s in DATA['slides'] if s['layout'] == 'platform')
-        for broken in [{}, dict(diagram, highlight='Fehlt'), dict(diagram, products='Keine Liste')]:
+        for broken in [{}, dict(diagram, highlight='Fehlt'), dict(diagram, products='Keine Liste'), dict(diagram, onPremise=''), dict(diagram, extra='x')]:
             text = SAMPLE_SLIDE.replace('layout: statement', 'layout: platform').replace('## Kernaussage', '## Diagramm\n\n```json\n' + json.dumps(broken) + '\n```\n\n## Kernaussage')
             with self.subTest(diagram=broken), self.assertRaises(ValueError):
                 parse_slide(text)

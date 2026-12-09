@@ -28,7 +28,8 @@ sources: [U02, S03]
     "DB Reliability (DBRE)",
     "DevOps Working Space"
   ],
-  "highlight": "Developer Relations"
+  "highlight": "Developer Relations",
+  "onPremise": "On-Premise Produktteams"
 }
 ```
 

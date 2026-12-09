@@ -28,9 +28,14 @@ def render_platform(diagram):
         highlighted = label == diagram['highlight']
         badge = '<span class="devrel-badge">DevRel</span>' if highlighted else ''
         capabilities.append(f'<div class="platform-capability{" is-devrel" if highlighted else ""}">{badge}<span>{esc(label)}</span></div>')
-    return f'''<div class="platform-diagram" role="group" aria-label="Produkt-Cluster, Vertriebs-/Verkaufsplattform und Bausteine der Internal Developer Platform">
+    main = f'''<div class="platform-main">
       <div class="platform-landscape"><div class="product-and-sales"><div class="product-clusters">{products}</div><div class="sales-platform">{esc(diagram['salesPlatform'])}</div></div><div class="cross-cutting">{cross_cutting}</div></div>
       <div class="platform-foundation"><h2>{esc(diagram['foundation'])}</h2><div class="platform-capabilities">{''.join(capabilities)}</div></div>
+    </div>'''
+    on_premise = f'<div class="on-premise-teams">{esc(diagram["onPremise"])}</div>' if 'onPremise' in diagram else ''
+    label = 'Produkt-Cluster, Vertriebs-/Verkaufsplattform und Bausteine der Internal Developer Platform' + (f', daneben {diagram["onPremise"]}' if on_premise else '')
+    return f'''<div class="platform-diagram{" has-on-premise" if on_premise else ""}" role="group" aria-label="{esc(label)}">
+      {main}{on_premise}
     </div>'''
 
 
